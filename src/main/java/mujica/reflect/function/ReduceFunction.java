@@ -2,7 +2,6 @@ package mujica.reflect.function;
 
 import mujica.reflect.modifier.CodeHistory;
 
-
 import java.util.function.BiFunction;
 
 /**

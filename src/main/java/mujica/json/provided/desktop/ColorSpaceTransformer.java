@@ -16,10 +16,10 @@ public class ColorSpaceTransformer implements JsonContextTransformer<ColorSpace>
     public static final ColorSpaceTransformer INSTANCE = new ColorSpaceTransformer();
 
     @Override
-    public void transform(@NotNull ColorSpace in, @NotNull JsonHandler out, @Nullable JsonContext context) {
+    public void transform(@NotNull ColorSpace colorSpace, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
-            int type = in.getType();
+            int type = colorSpace.getType();
             out.key("type");
             switch (type) {
                 case ColorSpace.TYPE_XYZ:
@@ -102,7 +102,7 @@ public class ColorSpaceTransformer implements JsonContextTransformer<ColorSpace>
                     break;
             }
             out.key("componentCount");
-            out.numberValue(in.getNumComponents());
+            out.numberValue(colorSpace.getNumComponents());
         }
         out.closeObject();
     }

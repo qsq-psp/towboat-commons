@@ -5,6 +5,7 @@ import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,10 +18,13 @@ public class InterfaceAddressTransformer implements JsonContextTransformer<Inter
 
     public static final InterfaceAddressTransformer INSTANCE = new InterfaceAddressTransformer();
 
+    @Name(value = "地址", language = "zh")
     static final FastString ADDRESS = new FastString("address");
 
+    @Name(value = "广播地址", language = "zh")
     static final FastString BROADCAST = new FastString("broadcast");
 
+    @Name(value = "前缀长度", language = "zh")
     static final FastString PREFIX_LENGTH = new FastString("prefixLength");
 
     @Override

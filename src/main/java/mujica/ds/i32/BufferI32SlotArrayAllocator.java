@@ -7,8 +7,11 @@ import org.jetbrains.annotations.NotNull;
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 
+@CodeHistory(date = "2026/6/26", name = "SlotArrayAllocatorBufferI32")
 @CodeHistory(date = "2026/9/26")
 public class BufferI32SlotArrayAllocator implements SlotArrayAllocator<I32Slot, IntBuffer> {
+
+    private static final long serialVersionUID = 0x1D4811DDD431BFF6L;
 
     @NotNull
     @Override

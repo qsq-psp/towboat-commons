@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import mujica.ds.any.set.CollectionConstant;
 import mujica.json.container.FastNumber;
 import mujica.json.container.FastString;
+import mujica.json.io.JsonWriter;
 import mujica.reflect.modifier.CodeHistory;
 import mujica.text.sanitizer.CharSequenceAppender;
 import mujica.reflect.modifier.DirectSubclass;
@@ -18,7 +19,7 @@ import java.math.BigInteger;
 @CodeHistory(date = "2022/6/4", project = "Ultramarine", name = "JsonConsumer")
 @CodeHistory(date = "2025/10/12", name = "JsonConsumer")
 @CodeHistory(date = "2026/1/4")
-@DirectSubclass({JsonHandlerAdapter.class})
+@DirectSubclass({JsonHandlerAdapter.class, JsonWriter.class}) // and NopFrame
 public abstract class JsonHandler implements TypePreference {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(JsonHandler.class);
@@ -44,19 +45,19 @@ public abstract class JsonHandler implements TypePreference {
         return (typePreference() & flag) != 0;
     }
 
-    public void openArray() {
+    public void openArray() { // startArray
         LOGGER.warn("openArray()");
     }
 
-    public void closeArray() {
+    public void closeArray() { // endArray
         LOGGER.warn("closeArray()");
     }
 
-    public void openObject() {
+    public void openObject() { // startObject
         LOGGER.warn("openObject()");
     }
 
-    public void closeObject() {
+    public void closeObject() { // endObject
         LOGGER.warn("closeObject()");
     }
 

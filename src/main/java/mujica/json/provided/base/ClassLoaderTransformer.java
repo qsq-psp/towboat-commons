@@ -6,6 +6,7 @@ import mujica.json.handler.JsonStructure;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,6 +17,7 @@ public class ClassLoaderTransformer implements JsonContextTransformer<ClassLoade
 
     static final FastString CLASS = new FastString("class");
 
+    @Name(value = "能否并行", language = "zh")
     static final FastString PARALLEL = new FastString("parallel");
 
     static final FastString NAME = new FastString("name");

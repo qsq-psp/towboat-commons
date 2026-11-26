@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.util.List;
@@ -191,5 +192,10 @@ public class DefaultNumberAppender implements IntegralAppender, DecimalAppender 
     @Override
     public void append(double value, @NotNull StringBuilder out) {
         out.append(value);
+    }
+
+    @Override
+    public void append(@NotNull BigDecimal value, @NotNull StringBuilder out) {
+        out.append(value.toString());
     }
 }

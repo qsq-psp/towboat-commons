@@ -88,13 +88,13 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public void min(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result) {
-        result.value = Math.min(left.value, right.value);
+    public void min(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out) {
+        out.value = Math.min(left.value, right.value);
     }
 
     @Override
-    public void max(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result) {
-        result.value = Math.max(left.value, right.value);
+    public void max(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out) {
+        out.value = Math.max(left.value, right.value);
     }
 
     @Override
@@ -134,8 +134,8 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S64 variable) {
-        return variable.value == 1L || variable.value == -1L;
+    public boolean isInvertible(@NotNull S64 in) {
+        return in.value == 1L || in.value == -1L;
     }
 
     @Override
@@ -211,38 +211,38 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public void divide(@NotNull S64 left, @NotNull S64 right, @NotNull S64 quotient, @NotNull RoundingMode mode) {
-        quotient.value = left.value / right.value;
-        final long productValue = right.value * quotient.value;
+    public void divide(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out, @NotNull RoundingMode mode) {
+        out.value = left.value / right.value;
+        final long productValue = right.value * out.value;
         if (left.value == productValue) {
             return;
         }
         switch (mode) {
             case UP:
                 if ((left.value ^ right.value) >= 0L) {
-                    assert quotient.value >= 0L;
-                    assert quotient.value < Long.MAX_VALUE;
-                    quotient.value++;
+                    assert out.value >= 0L;
+                    assert out.value < Long.MAX_VALUE;
+                    out.value++;
                 } else {
-                    assert quotient.value < 0L;
-                    assert quotient.value > Long.MIN_VALUE;
-                    quotient.value--;
+                    assert out.value < 0L;
+                    assert out.value > Long.MIN_VALUE;
+                    out.value--;
                 }
                 break;
             case DOWN:
                 break;
             case CEILING:
                 if ((left.value ^ right.value) >= 0L) {
-                    assert quotient.value >= 0L;
-                    assert quotient.value < Long.MAX_VALUE;
-                    quotient.value++;
+                    assert out.value >= 0L;
+                    assert out.value < Long.MAX_VALUE;
+                    out.value++;
                 }
                 break;
             case FLOOR:
                 if ((left.value ^ right.value) < 0L) {
-                    assert quotient.value < 0L;
-                    assert quotient.value > Long.MIN_VALUE;
-                    quotient.value--;
+                    assert out.value < 0L;
+                    assert out.value > Long.MIN_VALUE;
+                    out.value--;
                 }
                 break;
             case UNNECESSARY:
@@ -261,7 +261,7 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public void mean(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result, @NotNull RoundingMode mode) {
+    public void mean(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out, @NotNull RoundingMode mode) {
         long sum = left.value + right.value;
         boolean sign;
         if (left.value < 0L) {
@@ -312,11 +312,11 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
             default:
                 throw new IllegalArgumentException();
         }
-        result.value = sum;
+        out.value = sum;
     }
 
     @Override
-    public void gcd(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result) {
+    public void gcd(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out) {
         long leftValue = left.getI64();
         long rightValue = right.getI64();
         if (leftValue <= 0L || rightValue <= 0L) {
@@ -327,12 +327,12 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
             leftValue = rightValue;
             rightValue = remainder;
         }
-        result.setI64(leftValue);
+        out.setI64(leftValue);
     }
 
     @Override
-    public void factorial(@NotNull S64 variable, @NotNull S64 result) {
-        final long value = variable.getI64();
+    public void factorial(@NotNull S64 in, @NotNull S64 out) {
+        final long value = in.getI64();
         if (value < 0L) {
             throw new ArithmeticException();
         }
@@ -345,12 +345,12 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
         for (long index = 2L; index <= value; index++) {
             product *= index;
         }
-        result.setI64(product);
+        out.setI64(product);
     }
 
     @Override
-    public void doubleFactorial(@NotNull S64 variable, @NotNull S64 result) {
-        long value = variable.getI64();
+    public void doubleFactorial(@NotNull S64 in, @NotNull S64 out) {
+        long value = in.getI64();
         if (value < 0L) {
             throw new ArithmeticException();
         }
@@ -364,11 +364,11 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
             product *= value;
             value -= 2L;
         }
-        result.setI64(product);
+        out.setI64(product);
     }
 
     @Override
-    public void arrangement(@NotNull S64 nSlot, @NotNull S64 mSlot, @NotNull S64 result) {
+    public void arrangement(@NotNull S64 nSlot, @NotNull S64 mSlot, @NotNull S64 out) {
         final long n = nSlot.getI64();
         final long m = mSlot.getI64();
         if (!(0 <= m && m <= n)) {
@@ -378,11 +378,11 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
         for (long i = n - m + 1; i <= n; i++) {
             product = Math.multiplyExact(product, i);
         }
-        result.setI64(product);
+        out.setI64(product);
     }
 
     @Override
-    public void combination(@NotNull S64 nSlot, @NotNull S64 mSlot, @NotNull S64 result) {
+    public void combination(@NotNull S64 nSlot, @NotNull S64 mSlot, @NotNull S64 out) {
         final long n = nSlot.getI64();
         long m = mSlot.getI64();
         if (!(0 <= m && m <= n)) {
@@ -390,7 +390,7 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
         }
         m = Math.min(m, n - m); // C(n, m) = C(n, n - m)
         if (m == 0) {
-            result.setI64(1L);
+            out.setI64(1L);
             return;
         }
         long w = n - m + 1;
@@ -400,6 +400,6 @@ public class S64Arithmetic extends PrimitiveArithmetic<S64, long[]> {
                 throw new ArithmeticException();
             }
         }
-        result.setI64(w);
+        out.setI64(w);
     }
 }

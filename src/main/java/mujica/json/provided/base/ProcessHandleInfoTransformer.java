@@ -5,6 +5,7 @@ import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,12 +14,16 @@ public class ProcessHandleInfoTransformer implements JsonContextTransformer<Proc
 
     public static final ProcessHandleInfoTransformer INSTANCE = new ProcessHandleInfoTransformer();
 
+    @Name(value = "命令", language = "zh")
     static final FastString COMMAND = new FastString("command");
 
+    @Name(value = "命令行", language = "zh")
     static final FastString COMMAND_LINE = new FastString("commandLine");
 
+    @Name(value = "参数", language = "zh")
     static final FastString ARGUMENTS = new FastString("arguments");
 
+    @Name(value = "开始时刻", language = "zh")
     static final FastString START = new FastString("start");
 
     static final FastString DURATION = new FastString("duration");

@@ -18,23 +18,23 @@ public class VersionTransformer implements JsonContextTransformer<Version>, Json
     public static final VersionTransformer INSTANCE = new VersionTransformer();
 
     @Override
-    public void transform(@NotNull Version in, @NotNull JsonHandler out, @Nullable JsonContext context) {
+    public void transform(@NotNull Version version, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key("artifactId");
-            out.stringValue(in.artifactId());
+            out.stringValue(version.artifactId());
             out.key("artifactVersion");
-            out.stringValue(in.artifactVersion());
+            out.stringValue(version.artifactVersion());
             out.key("buildTime");
-            out.numberValue(in.buildTimeMillis());
+            out.numberValue(version.buildTimeMillis());
             out.key("commitTime");
-            out.numberValue(in.commitTimeMillis());
+            out.numberValue(version.commitTimeMillis());
             out.key("shortCommitHash");
-            out.stringValue(in.shortCommitHash());
+            out.stringValue(version.shortCommitHash());
             out.key("longCommitHash");
-            out.stringValue(in.longCommitHash());
+            out.stringValue(version.longCommitHash());
             out.key("repositoryStatus");
-            out.stringValue(in.repositoryStatus());
+            out.stringValue(version.repositoryStatus());
         }
         out.closeObject();
     }

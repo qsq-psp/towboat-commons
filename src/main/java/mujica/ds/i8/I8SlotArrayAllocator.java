@@ -113,6 +113,8 @@ public class I8SlotArrayAllocator implements SlotArrayAllocator<I8Slot, byte[]> 
     @CodeHistory(date = "2026/8/28")
     public static class I8HashSAA extends I8SlotArrayAllocator implements HashSAA<I8Slot, byte[]> {
 
+        private static final long serialVersionUID = 0x50CC4CA4B3D6DC76L;
+
         @NotNull
         final CapacityPolicy capacityPolicy;
 

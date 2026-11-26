@@ -96,7 +96,7 @@ public class DerivativeArithmetic<S extends Real> extends CompoundArithmetic<Der
     }
 
     @Override
-    public void divide(@NotNull Derivative<S> left, @NotNull Derivative<S> right, @NotNull Derivative<S> result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull Derivative<S> left, @NotNull Derivative<S> right, @NotNull Derivative<S> out, @NotNull RoundingMode mode) {
 
     }
 

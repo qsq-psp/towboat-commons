@@ -16,6 +16,7 @@ import java.util.function.IntUnaryOperator;
 @ReferencePage(title = "JVMS12 The MethodParameters Attribute", href = "https://docs.oracle.com/javase/specs/jvms/se12/html/jvms-4.html#jvms-4.7.24")
 class MethodParametersAttributeInfo extends AttributeInfo {
 
+    @CodeHistory(date = "2025/9/20")
     static class MethodParameter extends ClassFileNodeAdapter implements ClassFileNode.Independent {
 
         @DataType("u16-{0}")

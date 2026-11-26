@@ -161,7 +161,7 @@ public final class Distribute implements Runnable {
         final Bit isDirectoryEmpty = new Bit();
 
         @Override
-        public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
+        public FileVisitResult preVisitDirectory(@NotNull Path dir, BasicFileAttributes attrs) {
             isDirectoryEmptyStack.insertLastItem(isDirectoryEmpty);
             if (includedDst.contains(dir)) {
                 isDirectoryEmpty.setBit(false);
@@ -173,7 +173,7 @@ public final class Distribute implements Runnable {
         }
 
         @Override
-        public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+        public FileVisitResult visitFile(@NotNull Path file, BasicFileAttributes attrs) {
             if (includedDst.contains(file)) {
                 isDirectoryEmpty.setBit(false);
             } else {
@@ -183,13 +183,13 @@ public final class Distribute implements Runnable {
         }
 
         @Override
-        public FileVisitResult visitFileFailed(Path file, IOException exc) {
+        public FileVisitResult visitFileFailed(@NotNull Path file, IOException exc) {
             LOGGER.warn("{}", file, exc);
             return FileVisitResult.CONTINUE;
         }
 
         @Override
-        public FileVisitResult postVisitDirectory(Path dir, IOException exc) {
+        public FileVisitResult postVisitDirectory(@NotNull Path dir, IOException exc) {
             if (exc != null) {
                 LOGGER.warn("{}", dir, exc);
             }
@@ -393,33 +393,6 @@ public final class Distribute implements Runnable {
                 }
             } catch (IOException e) {
                 LOGGER.error("merge file from {} to {}", src, dst, e);
-            }
-        }
-
-        void mergeDirectory(@NotNull Path src, @NotNull Path dst) {
-            if (Files.exists(dst)) {
-                return;
-            }
-            try {
-                Files.createDirectory(dst);
-            } catch (IOException e) {
-                LOGGER.error("merge directory from {} to {}", src, dst, e);
-            }
-        }
-
-        void mergeRoot(@NotNull Path src, @NotNull Path dst) {
-            LOGGER.info("merge root from {} to {}", src, dst);
-            try {
-                Files.walk(src).forEach(srcItem -> {
-                    Path dstItem = dst.resolve(src.relativize(srcItem));
-                    if (Files.isRegularFile(srcItem)) {
-                        mergeFile(srcItem, dstItem);
-                    } else if (Files.isDirectory(srcItem)) {
-                        mergeDirectory(srcItem, dstItem);
-                    }
-                });
-            } catch (IOException e) {
-                LOGGER.error("walk {}", src, e);
             }
         }
     }

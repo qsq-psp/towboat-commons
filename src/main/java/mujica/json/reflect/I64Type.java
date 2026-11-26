@@ -1,7 +1,7 @@
 package mujica.json.reflect;
 
-import mujica.algebra.discrete.BigConstants;
 import mujica.ds.any.set.CollectionConstant;
+import mujica.ds.big.BigIntegerSlot;
 import mujica.ds.i64.I64Slot;
 import mujica.json.handler.JsonHandler;
 import mujica.json.modifier.JsonEmpty;
@@ -58,7 +58,7 @@ class I64Type extends VoidType implements I64Slot {
                 if ((flags & JsonHint.UNSIGNED) == 0L) {
                     out.numberValue(longValue);
                 } else {
-                    out.numberValue(BigInteger.valueOf(longValue).add(BigConstants.COUNT_LONG));
+                    out.numberValue(BigInteger.valueOf(longValue).add(BigIntegerSlot.COUNT_LONG));
                 }
             } else if ((flags & (((long) JsonEmpty.FROM_ZERO_INTEGRAL) << UNDEFINED_SHIFT)) != 0L) {
                 context.getLogger().debug("zero long to undefined");

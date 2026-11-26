@@ -8,6 +8,7 @@ mujica.json.provided.desktop.AudioFileFormatTransformer javax.sound.sampled.Audi
 mujica.json.provided.desktop.AudioFormatTransformer javax.sound.sampled.AudioFormat
 mujica.json.provided.desktop.BasicStrokeTransformer java.awt.BasicStroke
 mujica.json.provided.desktop.BoundedRangeModelTransformer javax.swing.BoundedRangeModel javax.swing.DefaultBoundedRangeModel
+mujica.json.provided.desktop.ClipboardTransformer java.awt.datatransfer.Clipboard
 mujica.json.provided.desktop.ColorModelTransformer java.awt.image.ColorModel
 mujica.json.provided.desktop.ColorSpaceTransformer java.awt.color.ColorSpace
 mujica.json.provided.desktop.ColorTransformer java.awt.Color
@@ -22,6 +23,8 @@ mujica.json.provided.desktop.GradientPaintTransformer java.awt.GradientPaint
 mujica.json.provided.desktop.GraphicsConfigurationTransformer java.awt.GraphicsConfiguration
 mujica.json.provided.desktop.GraphicsDeviceTransformer java.awt.GraphicsDevice
 mujica.json.provided.desktop.GraphicsTransformer java.awt.Graphics java.awt.Graphics2D
+mujica.json.provided.desktop.HtmlAttributeTransformer javax.swing.text.html.HTML$Attribute
+mujica.json.provided.desktop.HtmlTagTransformer javax.swing.text.html.HTML$Tag
 mujica.json.provided.desktop.IIOMetadataNodeTransformer javax.imageio.metadata.IIOMetadataNode
 mujica.json.provided.desktop.IIOMetadataTransformer javax.imageio.metadata.IIOMetadata
 mujica.json.provided.desktop.ImageCapabilitiesTransformer java.awt.ImageCapabilities
@@ -32,11 +35,16 @@ mujica.json.provided.desktop.KeyEventTransformer java.awt.event.KeyEvent
 mujica.json.provided.desktop.KeyStrokeTransformer javax.swing.KeyStroke
 mujica.json.provided.desktop.LineMetricsTransformer java.awt.font.LineMetrics
 mujica.json.provided.desktop.ListDataEventTransformer javax.swing.event.ListDataEvent
+mujica.json.provided.desktop.LookAndFeelInfoTransformer javax.swing.UIManager.LookAndFeelInfo
+mujica.json.provided.desktop.MenuElementTransformer javax.swing.MenuElement
+mujica.json.provided.desktop.MethodDescriptorTransformer java.beans.MethodDescriptor
 mujica.json.provided.desktop.MidiChannelTransformer javax.sound.midi.MidiChannel
 mujica.json.provided.desktop.MidiDeviceTransformer javax.sound.midi.MidiDevice
 mujica.json.provided.desktop.MouseEventTransformer java.awt.event.MouseEvent java.awt.event.MouseWheelEvent
 mujica.json.provided.desktop.PaintEventTransformer java.awt.event.PaintEvent
 mujica.json.provided.desktop.PathIteratorTransformer java.awt.geom.PathIterator
+mujica.json.provided.desktop.PointerInfoTransformer java.awt.PointerInfo
+mujica.json.provided.desktop.PropertyDescriptorTransformer java.beans.PropertyDescriptor
 mujica.json.provided.desktop.RectangleTransformer java.awt.geom.Rectangle2D java.awt.geom.Rectangle2D$Float java.awt.geom.Rectangle2D$Double java.awt.Rectangle
 mujica.json.provided.desktop.SampleModelTransformer java.awt.image.SampleModel java.awt.image.ComponentSampleModel java.awt.image.BandedSampleModel java.awt.image.PixelInterleavedSampleModel java.awt.image.SinglePixelPackedSampleModel java.awt.image.MultiPixelPackedSampleModel
 mujica.json.provided.desktop.SequencerTransformer javax.sound.midi.Sequencer

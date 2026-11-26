@@ -1,6 +1,7 @@
 package mujica.ds.slot;
 
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.DirectSubclass;
 import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,6 +14,7 @@ import java.util.function.Consumer;
 @CodeHistory(date = "2025/6/2", name = "BiasedPriorityQueue")
 @CodeHistory(date = "2025/6/4", name = "SisterPriorityQueue")
 @CodeHistory(date = "2026/8/8")
+@DirectSubclass({SearchSlotTree2.class, FibonacciSlotHeap.class, LeftListSlotTree.class, PairingSlotHeap.class, SkewSlotHeap.class})
 public abstract class SlotTree2<S, A, N extends S> extends GapIteratorBasedSlotCollection<S, A> {
 
     private static final long serialVersionUID = 0x39e726abbb9a1b07L;

@@ -46,7 +46,7 @@ public interface Arithmetic<S> extends SlotAllocator<S> {
     void conjugateTranspose(@NotNull S in, @NotNull S out);
 
     @Name(value = "可逆", language = "zh")
-    boolean isInvertible(@NotNull S variable);
+    boolean isInvertible(@NotNull S in);
 
     @Name(value = "乘法逆元", language = "zh")
     void invert(@NotNull S in, @NotNull S out);
@@ -76,39 +76,39 @@ public interface Arithmetic<S> extends SlotAllocator<S> {
     @Name(value = "三角数列", language = "zh")
     void triangle(@NotNull S in, @NotNull S out);
 
-    void divide(@NotNull S left, @NotNull S right, @NotNull S result, @NotNull RoundingMode mode);
+    void divide(@NotNull S left, @NotNull S right, @NotNull S out, @NotNull RoundingMode mode);
 
     void divide(@NotNull S left, @NotNull S right, @Nullable S quotient, @Nullable S remainder);
 
     @Name(value = "算术平均", language = "zh")
-    void mean(@NotNull S left, @NotNull S right, @NotNull S result, @NotNull RoundingMode mode);
+    void mean(@NotNull S left, @NotNull S right, @NotNull S out, @NotNull RoundingMode mode);
 
     @Name(value = "greatest common divisor", language = "en")
     @Name(value = "最大公约数", language = "zh")
     @Name(value = "最大公因数", language = "zh")
-    void gcd(@NotNull S left, @NotNull S right, @NotNull S result);
+    void gcd(@NotNull S left, @NotNull S right, @NotNull S out);
 
     @Name(value = "least common multiple", language = "en")
     @Name(value = "最小公倍数", language = "zh")
-    void lcm(@NotNull S left, @NotNull S right, @NotNull S result);
+    void lcm(@NotNull S left, @NotNull S right, @NotNull S out);
 
     @Name(value = "阶乘", language = "zh")
-    void factorial(@NotNull S variable, @NotNull S result);
+    void factorial(@NotNull S in, @NotNull S out);
 
     @Name(value = "双阶乘", language = "zh")
-    void doubleFactorial(@NotNull S variable, @NotNull S result);
+    void doubleFactorial(@NotNull S in, @NotNull S out);
 
     @Name(value = "斐波那契数列", language = "zh")
-    void fibonacci(@NotNull S variable, @NotNull S result);
+    void fibonacci(@NotNull S in, @NotNull S result);
 
     @Name(value = "排列", language = "zh")
-    void arrangement(@NotNull S nSlot, @NotNull S mSlot, @NotNull S result);
+    void arrangement(@NotNull S nSlot, @NotNull S mSlot, @NotNull S out);
 
     @Name(value = "组合", language = "zh")
-    void combination(@NotNull S nSlot, @NotNull S mSlot, @NotNull S result);
+    void combination(@NotNull S nSlot, @NotNull S mSlot, @NotNull S out);
 
     @Name(value = "平方根", language = "zh")
-    void squareRoot(@NotNull S variable, @NotNull S result, @NotNull RoundingMode mode);
+    void squareRoot(@NotNull S in, @NotNull S out, @NotNull RoundingMode mode);
 
-    void log2(@NotNull S variable, @NotNull S result, @NotNull RoundingMode mode);
+    void log2(@NotNull S in, @NotNull S out, @NotNull RoundingMode mode);
 }

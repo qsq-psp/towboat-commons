@@ -163,7 +163,7 @@ public class ClampedMath extends IntegralMath {
     @Override
     public int divideExact(int x, int y) {
         if (x % y != 0) {
-            throw new ArithmeticException("Can not divide exact");
+            throw new ArithmeticException("can not divide exact");
         }
         if (y == -1 && x == Integer.MIN_VALUE) {
             return Integer.MAX_VALUE;
@@ -174,7 +174,7 @@ public class ClampedMath extends IntegralMath {
     @Override
     public long divideExact(long x, long y) {
         if (x % y != 0L) {
-            throw new ArithmeticException("Can not divide exact");
+            throw new ArithmeticException("can not divide exact");
         }
         if (y == -1L && x == Long.MIN_VALUE) {
             return Long.MAX_VALUE;
@@ -233,7 +233,7 @@ public class ClampedMath extends IntegralMath {
     @Override
     public int factorial(int a) {
         if (a < 0) {
-            throw new ArithmeticException("Factorial negative");
+            throw new ArithmeticException("factorial negative");
         }
         if (a > 12) {
             return Integer.MAX_VALUE;
@@ -248,7 +248,7 @@ public class ClampedMath extends IntegralMath {
     @Override
     public long factorial(long a) {
         if (a < 0L) {
-            throw new ArithmeticException("Factorial negative");
+            throw new ArithmeticException("factorial negative");
         }
         if (a > 20L) {
             return Long.MAX_VALUE;
@@ -262,7 +262,7 @@ public class ClampedMath extends IntegralMath {
 
     public int arrangement(int n, int m) {
         if (!(0 <= m && m <= n)) {
-            throw new ArithmeticException("Bad arrangement arguments");
+            throw new ArithmeticException("bad arrangement arguments");
         }
         int product = 1;
         for (int i = n - m + 1; i <= n; i++) {

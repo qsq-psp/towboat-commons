@@ -93,13 +93,13 @@ public class F32Arithmetic extends PrimitiveArithmetic<F32, float[]> {
     }
 
     @Override
-    public void min(@NotNull F32 left, @NotNull F32 right, @NotNull F32 result) {
-        result.value = Math.min(left.value, right.value);
+    public void min(@NotNull F32 left, @NotNull F32 right, @NotNull F32 out) {
+        out.value = Math.min(left.value, right.value);
     }
 
     @Override
-    public void max(@NotNull F32 left, @NotNull F32 right, @NotNull F32 result) {
-        result.value = Math.max(left.value, right.value);
+    public void max(@NotNull F32 left, @NotNull F32 right, @NotNull F32 out) {
+        out.value = Math.max(left.value, right.value);
     }
 
     @Override
@@ -135,8 +135,8 @@ public class F32Arithmetic extends PrimitiveArithmetic<F32, float[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull F32 variable) {
-        return variable.value == variable.value && variable.value != 0.0f;
+    public boolean isInvertible(@NotNull F32 in) {
+        return in.value == in.value && in.value != 0.0f;
     }
 
     @Override
@@ -182,8 +182,8 @@ public class F32Arithmetic extends PrimitiveArithmetic<F32, float[]> {
     }
 
     @Override
-    public void divide(@NotNull F32 left, @NotNull F32 right, @NotNull F32 result, @NotNull RoundingMode mode) {
-        result.setF32(left.getF32() / right.getF32());
+    public void divide(@NotNull F32 left, @NotNull F32 right, @NotNull F32 out, @NotNull RoundingMode mode) {
+        out.setF32(left.getF32() / right.getF32());
     }
 
     @Override

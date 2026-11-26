@@ -95,13 +95,13 @@ public class U32Arithmetic extends PrimitiveArithmetic<U32, int[]> {
     }
 
     @Override
-    public void min(@NotNull U32 left, @NotNull U32 right, @NotNull U32 result) {
-        result.setI32(Math.min(left.getI32() + Integer.MIN_VALUE, right.getI32() + Integer.MIN_VALUE) - Integer.MIN_VALUE);
+    public void min(@NotNull U32 left, @NotNull U32 right, @NotNull U32 out) {
+        out.value = Math.min(left.value + Integer.MIN_VALUE, right.value + Integer.MIN_VALUE) - Integer.MIN_VALUE;
     }
 
     @Override
-    public void max(@NotNull U32 left, @NotNull U32 right, @NotNull U32 result) {
-        result.setI32(Math.max(left.getI32() + Integer.MIN_VALUE, right.getI32() + Integer.MIN_VALUE) - Integer.MIN_VALUE);
+    public void max(@NotNull U32 left, @NotNull U32 right, @NotNull U32 out) {
+        out.value = Math.max(left.value + Integer.MIN_VALUE, right.value + Integer.MIN_VALUE) - Integer.MIN_VALUE;
     }
 
     @Override
@@ -116,18 +116,20 @@ public class U32Arithmetic extends PrimitiveArithmetic<U32, int[]> {
 
     @Override
     public void move(@NotNull U32 in, @NotNull U32 out) {
-        out.setI32(in.getI32());
+        out.value = in.value;
     }
 
     @Override
     public void exchange(@NotNull U32 first, @NotNull U32 second) {
-        first.setI32(second.updateI32(first.getI32()));
+        final int temp = first.value;
+        first.value = second.value;
+        second.value = temp;
     }
 
     @Override
     public void negate(@NotNull U32 in, @NotNull U32 out) {
-        if (in.getI32() == 0) {
-            out.setI32(0);
+        if (in.value == 0) {
+            out.value = 0;
         } else {
             throw new ArithmeticException();
         }
@@ -136,18 +138,18 @@ public class U32Arithmetic extends PrimitiveArithmetic<U32, int[]> {
     @Override
     public void absolute(@NotNull U32 in, @NotNull U32 out) {
         // same as move
-        out.setI32(in);
+        out.value = in.value;
     }
 
     @Override
-    public boolean isInvertible(@NotNull U32 variable) {
-        return variable.getI32() == 1;
+    public boolean isInvertible(@NotNull U32 in) {
+        return in.value == 1;
     }
 
     @Override
     public void invert(@NotNull U32 in, @NotNull U32 out) {
-        if (in.getI32() == 1) {
-            out.setI32(1);
+        if (in.value == 1) {
+            out.value = 1;
         } else {
             throw new ArithmeticException();
         }
@@ -155,51 +157,49 @@ public class U32Arithmetic extends PrimitiveArithmetic<U32, int[]> {
 
     @Override
     public void increase(@NotNull U32 in, @NotNull U32 out) {
-        final int value = in.getI32();
-        if (value == -1) {
+        if (in.value == -1) {
             throw new ArithmeticException();
         }
-        out.setI32(value + 1);
+        out.value = in.value + 1;
     }
 
     @Override
     public void decrease(@NotNull U32 in, @NotNull U32 out) {
-        final int value = in.getI32();
-        if (value == 0) {
+        if (in.value == 0) {
             throw new ArithmeticException();
         }
-        out.setI32(value - 1);
+        out.value = in.value - 1;
     }
 
     @Override
     public void add(@NotNull U32 left, @NotNull U32 right, @NotNull U32 out) {
-        final long resultValue = (0xffffffffL & left.value) + (0xffffffffL & right.value);
-        if (resultValue > 0xffffffffL) {
+        final long longSum = (0xffffffffL & left.value) + (0xffffffffL & right.value);
+        if (longSum > 0xffffffffL) {
             throw new ArithmeticException();
         }
-        out.value = (int) resultValue;
+        out.value = (int) longSum;
     }
 
     @Override
     public void subtract(@NotNull U32 left, @NotNull U32 right, @NotNull U32 out) {
-        final long resultValue = (0xffffffffL & left.value) - (0xffffffffL & right.value);
-        if (resultValue < 0L) {
+        final long longDifference = (0xffffffffL & left.value) - (0xffffffffL & right.value);
+        if (longDifference < 0L) {
             throw new ArithmeticException();
         }
-        out.value = (int) resultValue;
+        out.value = (int) longDifference;
     }
 
     @Override
     public void multiply(@NotNull U32 left, @NotNull U32 right, @NotNull U32 out) {
-        final long resultValue = (0xffffffffL & left.value) * (0xffffffffL & right.value);
-        if (resultValue < 0L || resultValue > 0xffffffffL) {
+        final long longProduct = (0xffffffffL & left.value) * (0xffffffffL & right.value);
+        if (longProduct < 0L || longProduct > 0xffffffffL) {
             throw new ArithmeticException();
         }
-        out.value = (int) resultValue;
+        out.value = (int) longProduct;
     }
 
     @Override
-    public void divide(@NotNull U32 left, @NotNull U32 right, @NotNull U32 result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull U32 left, @NotNull U32 right, @NotNull U32 out, @NotNull RoundingMode mode) {
         // todo
     }
 

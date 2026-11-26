@@ -106,13 +106,13 @@ public class S8SlotArrayComparator implements SlotArrayComparator<S8, byte[]> {
     }
 
     @Override
-    public void min(@NotNull S8 left, @NotNull S8 right, @NotNull S8 result) {
-        result.value = (byte) Math.min(left.value, right.value);
+    public void min(@NotNull S8 left, @NotNull S8 right, @NotNull S8 out) {
+        out.value = (byte) Math.min(left.value, right.value);
     }
 
     @Override
-    public void max(@NotNull S8 left, @NotNull S8 right, @NotNull S8 result) {
-        result.value = (byte) Math.max(left.value, right.value);
+    public void max(@NotNull S8 left, @NotNull S8 right, @NotNull S8 out) {
+        out.value = (byte) Math.max(left.value, right.value);
     }
 
     @Override

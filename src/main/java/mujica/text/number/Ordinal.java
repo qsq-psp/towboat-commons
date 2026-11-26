@@ -1,7 +1,7 @@
 package mujica.text.number;
 
 import io.netty.buffer.ByteBuf;
-import mujica.algebra.discrete.BigConstants;
+import mujica.ds.big.BigIntegerSlot;
 import mujica.reflect.modifier.CodeHistory;
 import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
@@ -110,22 +110,22 @@ public class Ordinal extends IntegralAdapter {
     @Override
     public void write(@NotNull BigInteger value, @NotNull ByteBuffer out) {
         SignedBase10Appender.INSTANCE.write(value, out);
-        out.put(ordinalSuffixBytes(value.mod(BigConstants.HUNDRED).intValue()));
+        out.put(ordinalSuffixBytes(value.mod(BigIntegerSlot.HUNDRED).intValue()));
     }
 
     @Override
     public void write(@NotNull BigInteger value, @NotNull ByteBuf out) {
         SignedBase10Appender.INSTANCE.write(value, out);
-        out.writeBytes(ordinalSuffixBytes(value.mod(BigConstants.HUNDRED).intValue()));
+        out.writeBytes(ordinalSuffixBytes(value.mod(BigIntegerSlot.HUNDRED).intValue()));
     }
 
     @Override
     public void append(@NotNull BigInteger value, @NotNull StringBuilder out) {
-        out.append(value).append(ordinalSuffix(value.mod(BigConstants.HUNDRED).intValue()));
+        out.append(value).append(ordinalSuffix(value.mod(BigIntegerSlot.HUNDRED).intValue()));
     }
 
     @Override
     public void append(@NotNull BigInteger value, @NotNull StringBuffer out) {
-        out.append(value).append(ordinalSuffix(value.mod(BigConstants.HUNDRED).intValue()));
+        out.append(value).append(ordinalSuffix(value.mod(BigIntegerSlot.HUNDRED).intValue()));
     }
 }

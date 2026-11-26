@@ -87,8 +87,8 @@ public class ComplexArithmetic<S extends Real> extends CompoundArithmetic<Comple
     }
 
     @Override
-    public boolean isInvertible(@NotNull Complex<S> variable) {
-        return arithmetic.isInvertible(variable.a) || arithmetic.isInvertible(variable.b);
+    public boolean isInvertible(@NotNull Complex<S> in) {
+        return arithmetic.isInvertible(in.a) || arithmetic.isInvertible(in.b);
     }
 
     @Override
@@ -149,18 +149,18 @@ public class ComplexArithmetic<S extends Real> extends CompoundArithmetic<Comple
     }
 
     @Override
-    public void divide(@NotNull Complex<S> left, @NotNull Complex<S> right, @NotNull Complex<S> result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull Complex<S> left, @NotNull Complex<S> right, @NotNull Complex<S> out, @NotNull RoundingMode mode) {
         arithmetic.square(right.a, slot3);
         arithmetic.square(right.b, slot4);
         arithmetic.add(slot3, slot4, slot6);
         arithmetic.multiply(left.a, right.a, slot3);
         arithmetic.multiply(left.b, right.b, slot4);
         arithmetic.add(slot3, slot4, slot5);
-        arithmetic.divide(slot5, slot6, result.a, mode);
+        arithmetic.divide(slot5, slot6, out.a, mode);
         arithmetic.multiply(left.a, right.b, slot3);
         arithmetic.multiply(left.b, right.a, slot4);
         arithmetic.subtract(slot4, slot3, slot5);
-        arithmetic.divide(slot5, slot6, result.b, mode);
+        arithmetic.divide(slot5, slot6, out.b, mode);
     }
 
     @Override

@@ -6,6 +6,7 @@ import mujica.json.handler.JsonStructure;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,6 +23,7 @@ public class TimeZoneTransformer implements JsonContextTransformer<TimeZone>, Js
 
     static final FastString ZONE_ID = new FastString("zoneId");
 
+    @Name(value = "夏令时", language = "zh")
     static final FastString DST_SAVINGS = new FastString("dstSavings");
 
     static final FastString USE_DAYLIGHT = new FastString("useDaylight");

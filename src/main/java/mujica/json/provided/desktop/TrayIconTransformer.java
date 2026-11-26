@@ -15,7 +15,7 @@ public class TrayIconTransformer implements JsonContextTransformer<TrayIcon> {
     public static final TrayIconTransformer INSTANCE = new TrayIconTransformer();
 
     @Override
-    public void transform(TrayIcon trayIcon, @NotNull JsonHandler out, @Nullable JsonContext context) {
+    public void transform(@NotNull TrayIcon trayIcon, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             String toolTip = trayIcon.getToolTip();

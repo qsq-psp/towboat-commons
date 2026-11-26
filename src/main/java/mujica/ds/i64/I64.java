@@ -20,6 +20,80 @@ public class I64 implements I64Slot, Cloneable, Serializable {
 
     private static final long serialVersionUID = 0xb0ca00edf2e5e344L;
 
+    /**
+     * The reflected binary code (RBC), also known just as reflected binary
+     * (RB) or Gray code after Frank Gray, is an ordering of the binary
+     * numeral system such that two successive values differ in only one bit
+     * (binary digit). The reflected binary code was originally designed to
+     * prevent spurious output from electromechanical switches.
+     */
+    public static long binaryToGray(long x) {
+        return (x >> 1) ^ x;
+    }
+
+    /**
+     * A more efficient version for Gray codes 32 bits or fewer
+     * through the use of SWAR (SIMD within a register) techniques.
+     * It implements a parallel prefix XOR function.  The assignment
+     * statements can be in any order.
+     */
+    public static long grayToBinary(long x) {
+        x ^= x >> 32;
+        x ^= x >> 16;
+        x ^= x >> 8;
+        x ^= x >> 4;
+        x ^= x >> 2;
+        x ^= x >> 1;
+        return x;
+    }
+
+    public static long bitInterleave(long low, long high) {
+        long value = 0L;
+        int offset = 0;
+        for (int shift = 0; shift < Long.SIZE / 2; shift++) {
+            long mask = 1L << shift;
+            if ((low & mask) != 0L) {
+                value |= 1L << offset;
+            }
+            offset++;
+            if ((high & mask) != 0L) {
+                value |= 1L << offset;
+            }
+            offset++;
+        }
+        return value;
+    }
+
+    public static long maskPack(long mask, long unpacked) {
+        long packed = 0L;
+        int packedShift = 0;
+        for (int unpackedShift = 0; unpackedShift < Integer.SIZE; unpackedShift++) {
+            long bit = 1L << unpackedShift;
+            if ((mask & bit) != 0L) {
+                if ((unpacked & bit) != 0L) {
+                    packed |= 1L << packedShift;
+                }
+                packedShift++;
+            }
+        }
+        return packed;
+    }
+
+    public static long maskUnpack(long mask, long packed) {
+        long unpacked = 0L;
+        int packedShift = 0;
+        for (int unpackedShift = 0; unpackedShift < Integer.SIZE; unpackedShift++) {
+            long bit = 1L << unpackedShift;
+            if ((mask & bit) != 0L) {
+                if ((packed & (1L << packedShift)) != 0L) {
+                    unpacked |= bit;
+                }
+                packedShift++;
+            }
+        }
+        return unpacked;
+    }
+
     long value;
 
     public I64() {

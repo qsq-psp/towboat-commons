@@ -18,11 +18,14 @@ public class EveryThingMenuBar extends LazyMenuBar {
     private JMenu buildBaseMenu() {
         final JMenu menu = new JMenu("Base");
         menu.add(new JMenuItem(new LazyContentPane.OpenAction("mujica.desktop.LocaleContentTreesPane")));
+        menu.add(new JMenuItem(new LazyContentPane.OpenAction("mujica.desktop.CharsetOrderPane")));
+        menu.add(new JMenuItem(new LazyContentPane.OpenAction("mujica.desktop.CollationOrderPane")));
         return menu;
     }
 
     private JMenu buildDesktopMenu() {
         final JMenu menu = new JMenu("Desktop");
+        menu.add(new JMenuItem(new LazyContentPane.OpenAction("mujica.desktop.LayoutPlaygroundsPane")));
         return menu;
     }
 

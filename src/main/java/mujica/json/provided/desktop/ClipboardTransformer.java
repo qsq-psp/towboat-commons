@@ -5,6 +5,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
@@ -15,7 +16,7 @@ public class ClipboardTransformer implements JsonContextTransformer<Clipboard> {
     public static final ClipboardTransformer INSTANCE = new ClipboardTransformer();
 
     @Override
-    public void transform(Clipboard in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull Clipboard in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             String name = in.getName();

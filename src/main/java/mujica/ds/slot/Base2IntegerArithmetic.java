@@ -67,7 +67,7 @@ public class Base2IntegerArithmetic<S extends Base2Integer> extends AbstractArit
     }
 
     @Override
-    public void divide(@NotNull S left, @NotNull S right, @NotNull S result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull S left, @NotNull S right, @NotNull S out, @NotNull RoundingMode mode) {
 
     }
 

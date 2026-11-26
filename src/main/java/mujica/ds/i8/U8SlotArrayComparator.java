@@ -101,13 +101,13 @@ public class U8SlotArrayComparator implements SlotArrayComparator<U8, byte[]> {
     }
 
     @Override
-    public void min(@NotNull U8 left, @NotNull U8 right, @NotNull U8 result) {
-        result.value = (byte) Math.min((0xff & left.value), (0xff & right.value));
+    public void min(@NotNull U8 left, @NotNull U8 right, @NotNull U8 out) {
+        out.value = (byte) Math.min((0xff & left.value), (0xff & right.value));
     }
 
     @Override
-    public void max(@NotNull U8 left, @NotNull U8 right, @NotNull U8 result) {
-        result.value = (byte) Math.max((0xff & left.value), (0xff & right.value));
+    public void max(@NotNull U8 left, @NotNull U8 right, @NotNull U8 out) {
+        out.value = (byte) Math.max((0xff & left.value), (0xff & right.value));
     }
 
     @Override

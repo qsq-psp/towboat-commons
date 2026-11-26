@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 
+@CodeHistory(date = "2022/9/25", project = "nettyon", name = "FileSizeCache")
 @CodeHistory(date = "2026/2/19")
 public class CachedFileLength implements CachedDataSize<File> {
 

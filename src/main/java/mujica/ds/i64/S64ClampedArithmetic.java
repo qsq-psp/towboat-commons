@@ -87,13 +87,13 @@ public class S64ClampedArithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public void min(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result) {
-        result.value = Math.min(left.value, right.value);
+    public void min(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out) {
+        out.value = Math.min(left.value, right.value);
     }
 
     @Override
-    public void max(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result) {
-        result.value = Math.max(left.value, right.value);
+    public void max(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out) {
+        out.value = Math.max(left.value, right.value);
     }
 
     @Override
@@ -137,8 +137,8 @@ public class S64ClampedArithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S64 variable) {
-        return variable.value == 1L || variable.value == -1L;
+    public boolean isInvertible(@NotNull S64 in) {
+        return in.value == 1L || in.value == -1L;
     }
 
     @Override
@@ -236,10 +236,10 @@ public class S64ClampedArithmetic extends PrimitiveArithmetic<S64, long[]> {
     }
 
     @Override
-    public void divide(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out, @NotNull RoundingMode mode) {
         final long resultValue = left.value / right.value;
         if (left.value == right.value * resultValue) {
-            result.value = resultValue;
+            out.value = resultValue;
         } else {
             throw new ArithmeticException("can not divide exact");
         }

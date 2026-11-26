@@ -28,7 +28,7 @@ public class LineMetricsTransformer implements JsonContextTransformer<LineMetric
     static final FastString UNDERLINE_THICKNESS = new FastString("underlineThickness");
 
     @Override
-    public void transform(LineMetrics lineMetrics, @NotNull JsonHandler out, @Nullable JsonContext context) {
+    public void transform(@NotNull LineMetrics lineMetrics, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key(CHAR_COUNT);

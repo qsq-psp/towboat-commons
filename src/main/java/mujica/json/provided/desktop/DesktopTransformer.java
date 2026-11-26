@@ -6,6 +6,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.awt.*;
 
@@ -16,7 +17,7 @@ import java.awt.*;
 public class DesktopTransformer implements JsonContextTransformer<Desktop>, JsonStructure {
 
     @Override
-    public void transform(Desktop in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull Desktop in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         for (Desktop.Action action : Desktop.Action.values()) {
             out.key(action.name());

@@ -10,6 +10,8 @@ import java.nio.ByteBuffer;
 @CodeHistory(date = "2026/8/29")
 public class BufferI8SlotArrayAllocator implements SlotArrayAllocator<I8Slot, ByteBuffer> {
 
+    private static final long serialVersionUID = 0xA9FC2FE8A78DFB80L;
+
     @NotNull
     @Override
     public I8Slot newSlot() {

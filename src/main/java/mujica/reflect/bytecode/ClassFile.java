@@ -8,6 +8,7 @@ import mujica.reflect.modifier.CodeHistory;
 import mujica.reflect.modifier.DataType;
 import mujica.reflect.modifier.ReferencePage;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.DataOutput;
 import java.io.IOException;
@@ -54,11 +55,8 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
     @DataType("u16")
     int accessFlags;
 
-    @DataType("u16")
-    int majorVersion;
-
-    @DataType("u16")
-    int minorVersion;
+    @NotNull
+    final ClassFileVersion version = new ClassFileVersion();
 
     String fullName; // like mujica/reflect/bytecode/ClassFile
 
@@ -69,6 +67,14 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
     String sourcePath; // like mujica/reflect/bytecode/ClassFile.java
 
     public ClassFile() {
+        super();
+    }
+
+    public ClassFile(@NotNull Class<?> superClass) {
+        super();
+    }
+
+    public ClassFile(@NotNull ClassFile superClass) {
         super();
     }
 
@@ -138,8 +144,8 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
                 throw new ClassFormatError("magic");
             }
         }
-        minorVersion = in.readUnsignedShort();
-        majorVersion = in.readUnsignedShort();
+        version.minor = in.readUnsignedShort();
+        version.major = in.readUnsignedShort();
         constantPool.read(in);
         accessFlags = in.readUnsignedShort();
         thisClass = in.readUnsignedShort();
@@ -182,8 +188,8 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
                 throw new ClassFormatError("magic");
             }
         }
-        minorVersion = 0xffff & buffer.getShort();
-        majorVersion = 0xffff & buffer.getShort();
+        version.minor = 0xffff & buffer.getShort();
+        version.major = 0xffff & buffer.getShort();
         constantPool.read(buffer);
         accessFlags = 0xffff & buffer.getShort();
         thisClass = 0xffff & buffer.getShort();
@@ -252,8 +258,8 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
     @Override
     public void write(@NotNull DataOutput out) throws IOException {
         out.writeInt(MAGIC);
-        out.writeShort(minorVersion);
-        out.writeShort(majorVersion);
+        out.writeShort(version.minor);
+        out.writeShort(version.major);
         constantPool.write(out);
         out.writeShort(accessFlags);
         out.writeShort(thisClass);
@@ -277,8 +283,8 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
     public void write(@NotNull ByteBuffer buffer) {
         buffer.order(ByteOrder.BIG_ENDIAN);
         buffer.putInt(MAGIC);
-        buffer.putShort((short) minorVersion);
-        buffer.putShort((short) majorVersion);
+        buffer.putShort((short) version.minor);
+        buffer.putShort((short) version.major);
         constantPool.write(buffer);
         buffer.putShort((short) accessFlags);
         buffer.putShort((short) thisClass);
@@ -500,5 +506,72 @@ public class ClassFile implements ClassFileNode.Independent, BiConsumer<Attribut
 
     public void shuffleAttributeInfo() {
         sortAttributeInfo((new RandomContext()).shuffleComparator());
+    }
+
+    @NotNull
+    public String hexSHA256() {
+        return "";
+    }
+
+    @NotNull
+    public String bytecodeClassName() {
+        return ClassFile.class.getPackageName() + ".ByteCode0" + hexSHA256();
+    }
+
+    @Nullable
+    public FieldInfo getFieldOfSerialVersionUID(boolean create) {
+        for (FieldInfo fieldInfo : fields) {
+            if ("serialVersionUID".equals(fieldInfo.name)) {
+                if ("J".equals(fieldInfo.descriptor) && (fieldInfo.accessFlags & (Modifier.STATIC | Modifier.FINAL)) == (Modifier.STATIC | Modifier.FINAL)) {
+                    return fieldInfo;
+                } else {
+                    return null;
+                }
+            }
+        }
+        if (!create) {
+            return null;
+        }
+        final FieldInfo newFieldInfo = new FieldInfo();
+        newFieldInfo.accessFlags = Modifier.PRIVATE | Modifier.STATIC | Modifier.FINAL;
+        newFieldInfo.name = "serialVersionUID";
+        newFieldInfo.descriptor = "J";
+        final int fieldLength = fields.length;
+        fields = Arrays.copyOf(fields, fieldLength + 1);
+        fields[fieldLength] = newFieldInfo;
+        return newFieldInfo;
+    }
+
+    @Nullable
+    public Long getSerialVersionUID() {
+        final FieldInfo fieldInfo = getFieldOfSerialVersionUID(false);
+        ConstantValueAttributeInfo attribute;
+        if (fieldInfo != null && (attribute = fieldInfo.getConstantValue()) != null) {
+            return constantPool.getLong(attribute.getIndex()); // throws ClassCastException
+        } else {
+            return null;
+        }
+    }
+
+    public void setSerialVersionUID(@Nullable Long value, boolean overwrite) {
+        final FieldInfo fieldInfo = getFieldOfSerialVersionUID(true);
+        if (fieldInfo == null) {
+            throw new RuntimeException("bad descriptor or attribute for serial version UID field");
+        }
+        if (fieldInfo.getConstantValue() == null) {
+            fieldInfo.setConstantValue(new ConstantValueAttributeInfo());
+        } else if (!overwrite) {
+            return;
+        }
+        if (value == null) {
+            value = Long.parseLong(hexSHA256(), 0, 16, 16);
+        }
+        fieldInfo.getConstantValue().setIndex(constantPool.putLong(value));
+    }
+
+    public void coalesce(@NotNull ClassFile that, @NotNull CoalescePolicy fieldCoalescePolicy, @NotNull CoalescePolicy methodCoalescePolicy) {
+        if (this == that) {
+            throw new IllegalArgumentException();
+        }
     }
 }

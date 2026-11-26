@@ -5,6 +5,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.imageio.metadata.IIOMetadata;
 import javax.imageio.metadata.IIOMetadataNode;
@@ -15,7 +16,7 @@ public class IIOMetadataTransformer implements JsonContextTransformer<IIOMetadat
     public static final IIOMetadataTransformer INSTANCE = new IIOMetadataTransformer();
 
     @Override
-    public void transform(IIOMetadata metadata, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull IIOMetadata metadata, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key("standardSupported");

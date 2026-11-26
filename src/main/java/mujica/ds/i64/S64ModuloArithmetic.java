@@ -43,8 +43,8 @@ public class S64ModuloArithmetic extends AbstractArithmetic<S64> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S64 variable) {
-        return Math.abs(variable.value) == 1;
+    public boolean isInvertible(@NotNull S64 in) {
+        return Math.abs(in.value) == 1;
     }
 
     @Override
@@ -72,7 +72,7 @@ public class S64ModuloArithmetic extends AbstractArithmetic<S64> {
     }
 
     @Override
-    public void divide(@NotNull S64 left, @NotNull S64 right, @NotNull S64 result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull S64 left, @NotNull S64 right, @NotNull S64 out, @NotNull RoundingMode mode) {
         // todo
     }
 

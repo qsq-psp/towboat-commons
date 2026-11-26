@@ -1,6 +1,7 @@
 package mujica.ds.slot;
 
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.DirectSubclass;
 import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 
@@ -8,6 +9,7 @@ import java.util.function.Consumer;
 
 @CodeHistory(date = "2025/6/7", name = "AbstractHashSet")
 @CodeHistory(date = "2026/7/21")
+@DirectSubclass({ClosedHashSlotSet.class, OpenHashSlotSet.class})
 public abstract class HashSlotSet<S, A> extends GapIteratorBasedSlotCollection<S, A> {
 
     private static final long serialVersionUID = 0xba83386c30b6a735L;

@@ -97,13 +97,13 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public void min(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result) {
-        result.value = Math.min(left.value, right.value);
+    public void min(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out) {
+        out.value = Math.min(left.value, right.value);
     }
 
     @Override
-    public void max(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result) {
-        result.value = Math.max(left.value, right.value);
+    public void max(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out) {
+        out.value = Math.max(left.value, right.value);
     }
 
     @Override
@@ -143,8 +143,8 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S32 variable) {
-        return variable.value == 1 || variable.value == -1;
+    public boolean isInvertible(@NotNull S32 in) {
+        return in.value == 1 || in.value == -1;
     }
 
     @Override
@@ -210,38 +210,38 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public void divide(@NotNull S32 left, @NotNull S32 right, @NotNull S32 quotient, @NotNull RoundingMode mode) {
-        quotient.value = left.value / right.value;
-        final int productValue = right.value * quotient.value;
+    public void divide(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out, @NotNull RoundingMode mode) {
+        out.value = left.value / right.value;
+        final int productValue = right.value * out.value;
         if (left.value == productValue) {
             return;
         }
         switch (mode) {
             case UP:
                 if ((left.value ^ right.value) >= 0) {
-                    assert quotient.value >= 0;
-                    assert quotient.value < Integer.MAX_VALUE;
-                    quotient.value++;
+                    assert out.value >= 0;
+                    assert out.value < Integer.MAX_VALUE;
+                    out.value++;
                 } else {
-                    assert quotient.value < 0;
-                    assert quotient.value > Integer.MIN_VALUE;
-                    quotient.value--;
+                    assert out.value < 0;
+                    assert out.value > Integer.MIN_VALUE;
+                    out.value--;
                 }
                 break;
             case DOWN:
                 break;
             case CEILING:
                 if ((left.value ^ right.value) >= 0) {
-                    assert quotient.value >= 0;
-                    assert quotient.value < Integer.MAX_VALUE;
-                    quotient.value++;
+                    assert out.value >= 0;
+                    assert out.value < Integer.MAX_VALUE;
+                    out.value++;
                 }
                 break;
             case FLOOR:
                 if ((left.value ^ right.value) < 0) {
-                    assert quotient.value < 0;
-                    assert quotient.value > Integer.MIN_VALUE;
-                    quotient.value--;
+                    assert out.value < 0;
+                    assert out.value > Integer.MIN_VALUE;
+                    out.value--;
                 }
                 break;
             case UNNECESSARY:
@@ -260,7 +260,7 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public void mean(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result, @NotNull RoundingMode mode) {
+    public void mean(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out, @NotNull RoundingMode mode) {
         long sum = ((long) left.value) + right.value;
         switch (mode) {
             case UP:
@@ -288,11 +288,11 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
             default:
                 throw new IllegalArgumentException();
         }
-        result.value = (int) sum;
+        out.value = (int) sum;
     }
 
     @Override
-    public void gcd(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result) {
+    public void gcd(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out) {
         int leftValue = left.getI32();
         int rightValue = right.getI32();
         if (leftValue <= 0 || rightValue <= 0) {
@@ -303,11 +303,11 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
             leftValue = rightValue;
             rightValue = remainder;
         }
-        result.setI32(leftValue);
+        out.setI32(leftValue);
     }
 
     @Override
-    public void lcm(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result) {
+    public void lcm(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out) {
         int leftValue = left.getI32();
         int rightValue = right.getI32();
         long product = ((long) leftValue) * rightValue;
@@ -321,15 +321,15 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
         }
         product /= leftValue;
         if (product <= Integer.MAX_VALUE) {
-            result.setI32((int) product);
+            out.setI32((int) product);
         } else {
             throw new ArithmeticException();
         }
     }
 
     @Override
-    public void factorial(@NotNull S32 variable, @NotNull S32 result) {
-        final int value = variable.value;
+    public void factorial(@NotNull S32 in, @NotNull S32 out) {
+        final int value = in.value;
         if (value < 0) {
             throw new ArithmeticException();
         }
@@ -342,12 +342,12 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
         for (int index = 2; index <= value; index++) {
             product *= index;
         }
-        result.value = product;
+        out.value = product;
     }
 
     @Override
-    public void doubleFactorial(@NotNull S32 variable, @NotNull S32 result) {
-        int value = variable.value;
+    public void doubleFactorial(@NotNull S32 in, @NotNull S32 out) {
+        int value = in.value;
         if (value < 0) {
             throw new ArithmeticException();
         }
@@ -361,11 +361,11 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
             product *= value;
             value -= 2;
         }
-        result.value = product;
+        out.value = product;
     }
 
     @Override
-    public void arrangement(@NotNull S32 nSlot, @NotNull S32 mSlot, @NotNull S32 result) {
+    public void arrangement(@NotNull S32 nSlot, @NotNull S32 mSlot, @NotNull S32 out) {
         final int n = nSlot.getI32();
         final int m = mSlot.getI32();
         if (!(0 <= m && m <= n)) {
@@ -375,11 +375,11 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
         for (int i = n - m + 1; i <= n; i++) {
             product = Math.multiplyExact(product, i);
         }
-        result.setI32(product);
+        out.setI32(product);
     }
 
     @Override
-    public void combination(@NotNull S32 nSlot, @NotNull S32 mSlot, @NotNull S32 result) {
+    public void combination(@NotNull S32 nSlot, @NotNull S32 mSlot, @NotNull S32 out) {
         final int n = nSlot.getI32();
         int m = mSlot.getI32();
         if (!(0 <= m && m <= n)) {
@@ -387,7 +387,7 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
         }
         m = Math.min(m, n - m); // C(n, m) = C(n, n - m)
         if (m == 0) {
-            result.setI32(1);
+            out.setI32(1);
             return;
         }
         long w = n - m + 1;
@@ -397,11 +397,13 @@ public class S32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
                 throw new ArithmeticException();
             }
         }
-        result.setI32((int) w);
+        out.setI32((int) w);
     }
 
     @CodeHistory(date = "2026/8/8")
     public static class S32HashSAC extends S32Arithmetic implements SlotArrayComparator.HashSAC<S32, int[]> {
+
+        private static final long serialVersionUID = 0xCF16AF85983D6811L;
 
         @NotNull
         final CapacityPolicy capacityPolicy;

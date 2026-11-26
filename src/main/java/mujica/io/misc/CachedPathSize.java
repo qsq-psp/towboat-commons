@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+@CodeHistory(date = "2022/9/25", project = "nettyon", name = "PathSizeCache")
 @CodeHistory(date = "2026/2/18")
 public class CachedPathSize implements CachedDataSize<Path> {
 

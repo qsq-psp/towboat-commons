@@ -7,16 +7,13 @@ import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Created on 2026/6/22.
- */
 @CodeHistory(date = "2026/6/22")
 public class ThreadPropertiesTransformer implements JsonContextTransformer<ThreadProperties> {
 
     public static final ThreadPropertiesTransformer INSTANCE = new ThreadPropertiesTransformer();
 
     @Override
-    public void transform(ThreadProperties threadProperties, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull ThreadProperties threadProperties, @NotNull JsonHandler out, JsonContext context) {
         out.openObject();
         {
             out.key("state");

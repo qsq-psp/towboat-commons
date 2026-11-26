@@ -5,6 +5,7 @@ import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,6 +20,7 @@ public class ThreadSystemTransformer implements JsonContextTransformer<ThreadMXB
 
     static final FastString TOTAL_COUNT = new FastString("totalCount");
 
+    @Name(value = "守护线程数量", language = "zh")
     static final FastString DAEMON_COUNT = new FastString("daemonCount");
 
     static final FastString TID = new FastString("threadID");

@@ -9,7 +9,7 @@ import java.util.function.IntSupplier;
 import java.util.function.LongSupplier;
 
 @CodeHistory(date = "2025/12/14")
-@ReferenceCode(groupId = "oracle-jdk", artifactId = "java.base", version = "12", fullyQualifiedName = "java.util.SplittableRandom")
+@ReferenceCode(groupId = "JDK", artifactId = "java.base", version = "12", fullyQualifiedName = "java.util.SplittableRandom")
 public class SimpleSplitSource implements SplitSource<SimpleSplitSource>, LongSupplier {
 
     private static final long GOLDEN_GAMMA = 0x9e3779b97f4a7c15L;

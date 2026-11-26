@@ -87,13 +87,13 @@ public class U64Arithmetic extends PrimitiveArithmetic<U64, long[]> {
     }
 
     @Override
-    public void min(@NotNull U64 left, @NotNull U64 right, @NotNull U64 result) {
-        result.value = Math.min(left.value + Long.MIN_VALUE, right.value + Long.MIN_VALUE) - Long.MIN_VALUE;
+    public void min(@NotNull U64 left, @NotNull U64 right, @NotNull U64 out) {
+        out.value = Math.min(left.value + Long.MIN_VALUE, right.value + Long.MIN_VALUE) - Long.MIN_VALUE;
     }
 
     @Override
-    public void max(@NotNull U64 left, @NotNull U64 right, @NotNull U64 result) {
-        result.value = Math.max(left.value + Long.MIN_VALUE, right.value + Long.MIN_VALUE) - Long.MIN_VALUE;
+    public void max(@NotNull U64 left, @NotNull U64 right, @NotNull U64 out) {
+        out.value = Math.max(left.value + Long.MIN_VALUE, right.value + Long.MIN_VALUE) - Long.MIN_VALUE;
     }
 
     @Override
@@ -134,14 +134,14 @@ public class U64Arithmetic extends PrimitiveArithmetic<U64, long[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull U64 variable) {
-        return variable.getI64() == 1L;
+    public boolean isInvertible(@NotNull U64 in) {
+        return in.value == 1L;
     }
 
     @Override
     public void invert(@NotNull U64 in, @NotNull U64 out) {
-        if (in.getI64() == 1L) {
-            out.setI64(1L);
+        if (in.value == 1L) {
+            out.value = 1L;
         } else {
             throw new ArithmeticException();
         }
@@ -149,20 +149,18 @@ public class U64Arithmetic extends PrimitiveArithmetic<U64, long[]> {
 
     @Override
     public void increase(@NotNull U64 in, @NotNull U64 out) {
-        final long value = in.getI64();
-        if (value == -1L) {
+        if (in.value == -1L) {
             throw new ArithmeticException();
         }
-        out.setI64(value + 1L);
+        out.value = in.value + 1L;
     }
 
     @Override
     public void decrease(@NotNull U64 in, @NotNull U64 out) {
-        final long value = in.getI64();
-        if (value == 0L) {
+        if (in.value == 0L) {
             throw new ArithmeticException();
         }
-        out.setI64(value - 1L);
+        out.value = in.value - 1L;
     }
 
     @Override
@@ -181,7 +179,7 @@ public class U64Arithmetic extends PrimitiveArithmetic<U64, long[]> {
     }
 
     @Override
-    public void divide(@NotNull U64 left, @NotNull U64 right, @NotNull U64 result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull U64 left, @NotNull U64 right, @NotNull U64 out, @NotNull RoundingMode mode) {
         // todo
     }
 

@@ -139,6 +139,16 @@ public class ProvidedDesktopTest {
     }
 
     @Test
+    public void caseHtmlAttribute() throws Exception {
+        caseObject(HtmlAttributeTransformer.INSTANCE);
+    }
+
+    @Test
+    public void caseHtmlTag() throws Exception {
+        caseObject(HtmlTagTransformer.INSTANCE);
+    }
+
+    @Test
     public void caseInsets() throws IOException {
         caseObject(new Insets(3, 3, 3, 3));
     }

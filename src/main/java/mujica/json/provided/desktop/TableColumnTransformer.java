@@ -5,6 +5,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.swing.table.TableColumn;
 
@@ -14,7 +15,7 @@ public class TableColumnTransformer implements JsonContextTransformer<TableColum
     public static final TableColumnTransformer INSTANCE = new TableColumnTransformer();
 
     @Override
-    public void transform(TableColumn in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull TableColumn in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key("modelIndex");

@@ -1,6 +1,6 @@
 package mujica.json.container;
 
-import mujica.ds.slot.PlainObjectSlot;
+import mujica.ds.obj.PlainObjectSlot;
 import mujica.ds.slot.SlotCollection;
 import mujica.json.reflect.ContainerConfig;
 import mujica.reflect.modifier.CodeHistory;

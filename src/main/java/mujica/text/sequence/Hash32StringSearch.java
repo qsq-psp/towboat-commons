@@ -1,11 +1,21 @@
 package mujica.text.sequence;
 
-import mujica.algebra.discrete.ModuloI32;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 
 @CodeHistory(date = "2026/4/28")
 class Hash32StringSearch implements StringSearch {
+
+    private static int power(int base, int exponent) {
+        int product = base;
+        for (int shift = Integer.SIZE - 2 - Integer.numberOfLeadingZeros(exponent); shift >= 0; shift--) {
+            product *= product;
+            if ((exponent & (1 << shift)) != 0) {
+                product *= base;
+            }
+        }
+        return product;
+    }
 
     @NotNull
     final String pattern;
@@ -16,12 +26,15 @@ class Hash32StringSearch implements StringSearch {
 
     final int patternHash;
 
-    public Hash32StringSearch(@NotNull String pattern, int multiplier) {
+    Hash32StringSearch(@NotNull String pattern, int multiplier) {
         super();
+        if (pattern.isEmpty() || multiplier == 0) {
+            throw new IllegalArgumentException();
+        }
         this.pattern = pattern;
         this.multiplier = multiplier;
         final int patternLength = pattern.length();
-        this.premultiplied = ModuloI32.INSTANCE.power(multiplier, patternLength);
+        this.premultiplied = power(multiplier, patternLength);
         int hash = 0;
         for (int index = 0; index < patternLength; index++) {
             hash = hash * multiplier + pattern.charAt(index);

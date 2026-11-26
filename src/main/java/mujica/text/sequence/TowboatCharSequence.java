@@ -222,6 +222,105 @@ public abstract class TowboatCharSequence implements CharSequence, Serializable 
         return new SlicedCharSequence(this, startIndex, endIndex);
     }
 
+    public boolean startsWith(@NotNull CharSequence prefix) {
+        final int m = prefix.length();
+        if (m > length()) {
+            return false;
+        }
+        for (int i = 0; i < m; i++) {
+            if (charAt(i) != prefix.charAt(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @NotNull
+    public CharSequence removeStart(@NotNull CharSequence prefix) {
+        final int n = this.length();
+        final int m = prefix.length();
+        if (m <= 0 || m > n) {
+            return this;
+        }
+        for (int i = 0; i < m; i++) {
+            if (this.charAt(i) != prefix.charAt(i)) {
+                return this;
+            }
+        }
+        return subSequence(m, n);
+    }
+
+    public boolean endsWith(@NotNull CharSequence suffix) {
+        final int n = this.length();
+        final int m = suffix.length();
+        if (m > n) {
+            return false;
+        }
+        for (int i = m; i > 0; i--) {
+            if (this.charAt(n - i) != suffix.charAt(m - i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @NotNull
+    public CharSequence removeEnd(@NotNull CharSequence suffix) {
+        final int n = this.length();
+        final int m = suffix.length();
+        if (m <= 0 || m > n) {
+            return this;
+        }
+        for (int i = m; i > 0; i--) {
+            if (this.charAt(n - i) != suffix.charAt(m - i)) {
+                return this;
+            }
+        }
+        return subSequence(0, n - m);
+    }
+
+    @NotNull
+    public CharSequence trim() {
+        int startIndex = 0;
+        int endIndex = length();
+        while (startIndex < endIndex) {
+            if (charAt(startIndex) <= ' ') {
+                startIndex++;
+            } else {
+                break;
+            }
+        }
+        while (startIndex < endIndex) {
+            if (charAt(endIndex - 1) <= ' ') {
+                endIndex--;
+            } else {
+                break;
+            }
+        }
+        return subSequence(startIndex, endIndex);
+    }
+
+    @NotNull
+    public CharSequence strip() {
+        int startIndex = 0;
+        int endIndex = length();
+        while (startIndex < endIndex) {
+            if (Character.isWhitespace(charAt(startIndex))) {
+                startIndex++;
+            } else {
+                break;
+            }
+        }
+        while (startIndex < endIndex) {
+            if (Character.isWhitespace(charAt(endIndex - 1))) {
+                endIndex--;
+            } else {
+                break;
+            }
+        }
+        return subSequence(startIndex, endIndex);
+    }
+
     @NotNull
     public static char[] toCharArray(@NotNull CharSequence string) {
         if (string instanceof String) {

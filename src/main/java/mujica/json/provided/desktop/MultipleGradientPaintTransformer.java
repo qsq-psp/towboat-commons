@@ -5,6 +5,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.awt.*;
 
@@ -14,7 +15,7 @@ public class MultipleGradientPaintTransformer implements JsonContextTransformer<
     public static final MultipleGradientPaintTransformer INSTANCE = new MultipleGradientPaintTransformer();
 
     @Override
-    public void transform(MultipleGradientPaint in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull MultipleGradientPaint in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key(PathIteratorTransformer.TYPE);

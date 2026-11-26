@@ -5,6 +5,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.swing.event.ListDataEvent;
 
@@ -14,7 +15,7 @@ public class ListDataEventTransformer implements JsonContextTransformer<ListData
     public static final ListDataEventTransformer INSTANCE = new ListDataEventTransformer();
 
     @Override
-    public void transform(@NotNull ListDataEvent event, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull ListDataEvent event, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             int type = event.getType();

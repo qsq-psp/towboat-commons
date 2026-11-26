@@ -6,6 +6,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.awt.*;
 import java.awt.font.FontRenderContext;
@@ -35,7 +36,7 @@ public class FontMetricsTransformer implements JsonContextTransformer<FontMetric
 
     static final FastString HAS_UNIFORM_LINE_METRICS = new FastString("hasUniformLineMetrics");
 
-    static void transformExposed(FontRenderContext frc, @NotNull JsonHandler out, JsonContext context) {
+    static void transformExposed(@NotNull FontRenderContext frc, @NotNull JsonHandler out, @Nullable JsonContext context) {
         if (frc.isTransformed()) {
             out.key(TRANSFORM);
             AffineTransformTransformer.INSTANCE.transform(frc.getTransform(), out, context);
@@ -70,7 +71,7 @@ public class FontMetricsTransformer implements JsonContextTransformer<FontMetric
     }
 
     @Override
-    public void transform(FontMetrics in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull FontMetrics in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key(GlyphVectorTransformer.FONT);

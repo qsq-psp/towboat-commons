@@ -21,6 +21,15 @@ abstract class ConstantInfo extends ClassFileNodeAdapter implements ClassFileNod
 
     protected int referenceCount;
 
+    ConstantInfo() {
+        super();
+    }
+
+    ConstantInfo(int referenceCount) {
+        super();
+        this.referenceCount = referenceCount;
+    }
+
     @DataType("u8")
     protected abstract int tag();
 

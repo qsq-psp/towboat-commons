@@ -2,7 +2,7 @@ package mujica.json.io;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.DefaultByteBufHolder;
-import mujica.algebra.discrete.BigConstants;
+import mujica.ds.big.BigIntegerSlot;
 import mujica.io.codec.Base16Case;
 import mujica.json.container.FastNumber;
 import mujica.json.handler.JsonHandler;
@@ -417,7 +417,7 @@ public class JsonByteBufReader extends DefaultByteBufHolder implements JsonSyncS
         } else {
             String string = data.toString(startIndex, length, StandardCharsets.US_ASCII);
             BigInteger bigValue = new BigInteger(string, 10);
-            if (BigConstants.MIN_LONG.compareTo(bigValue) <= 0 && bigValue.compareTo(BigConstants.MAX_LONG) <= 0) {
+            if (BigIntegerSlot.MIN_LONG.compareTo(bigValue) <= 0 && bigValue.compareTo(BigIntegerSlot.MAX_LONG) <= 0) {
                 long longValue = bigValue.longValue();
                 if (Integer.MIN_VALUE <= longValue && longValue <= Integer.MAX_VALUE) {
                     jh.numberValue((int) longValue);

@@ -87,13 +87,13 @@ public class F64Arithmetic extends PrimitiveArithmetic<F64, double[]> {
     }
 
     @Override
-    public void min(@NotNull F64 left, @NotNull F64 right, @NotNull F64 result) {
-        result.setF64(Math.min(left.getF64(), right.getF64()));
+    public void min(@NotNull F64 left, @NotNull F64 right, @NotNull F64 out) {
+        out.setF64(Math.min(left.getF64(), right.getF64()));
     }
 
     @Override
-    public void max(@NotNull F64 left, @NotNull F64 right, @NotNull F64 result) {
-        result.setF64(Math.max(left.getF64(), right.getF64()));
+    public void max(@NotNull F64 left, @NotNull F64 right, @NotNull F64 out) {
+        out.setF64(Math.max(left.getF64(), right.getF64()));
     }
 
     @Override
@@ -127,8 +127,8 @@ public class F64Arithmetic extends PrimitiveArithmetic<F64, double[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull F64 variable) {
-        final double value = variable.getF64();
+    public boolean isInvertible(@NotNull F64 in) {
+        final double value = in.getF64();
         return value == value && value != 0.0;
     }
 
@@ -175,8 +175,8 @@ public class F64Arithmetic extends PrimitiveArithmetic<F64, double[]> {
     }
 
     @Override
-    public void divide(@NotNull F64 left, @NotNull F64 right, @NotNull F64 result, @NotNull RoundingMode mode) {
-        result.setF64(left.getF64() / right.getF64());
+    public void divide(@NotNull F64 left, @NotNull F64 right, @NotNull F64 out, @NotNull RoundingMode mode) {
+        out.setF64(left.getF64() / right.getF64());
     }
 
     @Override

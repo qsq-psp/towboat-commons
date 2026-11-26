@@ -4,6 +4,7 @@ import mujica.json.container.FastString;
 import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -19,8 +20,10 @@ public class StackWalkerFrameTransformer implements JsonContextTransformer<Stack
 
     static final FastString BYTE_CODE_INDEX = new FastString("byteCodeIndex");
 
+    @Name(value = "源代码文件名", language = "zh")
     static final FastString FILE_NAME = new FastString("fileName");
 
+    @Name(value = "源代码行号", language = "zh")
     static final FastString LINE_NUMBER = new FastString("lineNumber");
 
     static final FastString NATIVE = new FastString("native");

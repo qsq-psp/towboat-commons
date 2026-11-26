@@ -82,7 +82,7 @@ public class BoxLayoutPlayground extends LayoutPlayground {
             this.target = target;
         }
         {
-            JPanel interactive = new JPanel(new GridLayout(1, 3, 10, 10));
+            JPanel interactive = new JPanel(new GridLayout(1, 4, 10, 10));
             interactive.setName("interactive");
             interactive.add(buildMiscPanel());
             interactive.add(buildBorderSupplierPanel());

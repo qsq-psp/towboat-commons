@@ -10,9 +10,6 @@ import org.jetbrains.annotations.Nullable;
 import java.nio.channels.SelectableChannel;
 import java.nio.channels.SelectionKey;
 
-/**
- * Created on 2026/8/22.
- */
 @CodeHistory(date = "2026/8/22")
 public class SelectableChannelTransformer implements JsonContextTransformer<SelectableChannel> {
 

@@ -31,6 +31,14 @@ class ConstantValueAttributeInfo extends AttributeInfo {
         super();
     }
 
+    int getIndex() {
+        return constantValueIndex;
+    }
+
+    void setIndex(int index) {
+        constantValueIndex = index;
+    }
+
     @NotNull
     @Override
     public ImportanceLevel importanceLevel() {

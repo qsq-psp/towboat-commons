@@ -18,7 +18,7 @@ public class SlicedCharSequence extends FilteredCharSequence {
     public SlicedCharSequence(@NotNull CharSequence original, int startIndex, int endIndex) {
         super(original);
         if (!(0 <= startIndex && startIndex <= endIndex && endIndex <= original.length())) {
-            throw new IndexOutOfBoundsException();
+            throw new IndexOutOfBoundsException("start = " + startIndex + ", end = " + endIndex + ", length = " + original.length());
         }
         this.startIndex = startIndex;
         this.endIndex = endIndex;

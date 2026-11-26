@@ -3,6 +3,7 @@ package mujica.reflect.bytecode;
 import mujica.reflect.basic.BytecodeFieldType;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Modifier;
 
@@ -13,6 +14,16 @@ public class FieldInfo extends MemberInfo {
     private static final long serialVersionUID = 0x98925d32e43835a8L;
 
     transient ConstantValueAttributeInfo constantValue;
+
+    @Nullable
+    ConstantValueAttributeInfo getConstantValue() {
+        return constantValue;
+    }
+
+    void setConstantValue(@Nullable ConstantValueAttributeInfo constantValue) {
+        // todo
+        this.constantValue = constantValue;
+    }
 
     @Override
     protected void afterRead() {

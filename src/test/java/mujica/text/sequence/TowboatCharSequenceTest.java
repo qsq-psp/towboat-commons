@@ -58,4 +58,30 @@ public class TowboatCharSequenceTest {
         assertArrayEquals(new int[] {0, 2, 1, 0, 2, 1, 0}, TowboatCharSequence.prefixZ("aaabaab"));
         assertArrayEquals(new int[] {0, 0, 1, 0, 3, 0, 1}, TowboatCharSequence.prefixZ("abacaba"));
     }
+
+    @Test
+    public void caseTrimReversed() {
+        assertEquals("fo tol", (new CharReversedCharSequence("lot of")).trim().toString());
+        assertEquals("nat soc nis", (new CharReversedCharSequence("sin cos tan")).trim().toString());
+        assertEquals("/.", (new CharReversedCharSequence("./\n")).trim().toString());
+        assertEquals("--", (new CharReversedCharSequence("\n--")).trim().toString());
+        assertEquals("", (new CharReversedCharSequence(" ")).trim().toString());
+        assertEquals(")(", (new CharReversedCharSequence(" ()")).trim().toString());
+        assertEquals("] [", (new CharReversedCharSequence(" [ ] ")).trim().toString());
+        assertEquals("市汉武", (new CharReversedCharSequence("武汉市")).trim().toString());
+        assertEquals("源资生再可", (new CharReversedCharSequence("    可再生资源")).trim().toString());
+        assertEquals("敌无", (new CharReversedCharSequence("\r\n无敌\r\n")).trim().toString());
+    }
+
+    @Test
+    public void caseStripReversed() {
+        assertEquals("pu mus", (new CharReversedCharSequence("sum up")).strip().toString());
+        assertEquals("pxe gol", (new CharReversedCharSequence("log exp")).strip().toString());
+        assertEquals("//:", (new CharReversedCharSequence("://\t")).strip().toString());
+        assertEquals("A&", (new CharReversedCharSequence("\n&A")).strip().toString());
+        assertEquals("", (new CharReversedCharSequence("  \n")).strip().toString());
+        assertEquals("65", (new CharReversedCharSequence(" 56")).strip().toString());
+        assertEquals("1004", (new CharReversedCharSequence(" 4001 ")).strip().toString());
+        assertEquals("40.0", (new CharReversedCharSequence("0.04 ")).strip().toString());
+    }
 }

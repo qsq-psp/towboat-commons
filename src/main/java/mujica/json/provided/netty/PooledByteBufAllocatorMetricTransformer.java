@@ -5,6 +5,7 @@ import io.netty.buffer.PooledByteBufAllocatorMetric;
 import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
+import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,6 +14,7 @@ import java.util.List;
 /**
  * Created on 2026/6/8.
  */
+@CodeHistory(date = "2026/6/8")
 public class PooledByteBufAllocatorMetricTransformer implements JsonContextTransformer<PooledByteBufAllocatorMetric> {
 
     private static void transformExposedList(@NotNull String key, @NotNull List<PoolArenaMetric> list, @NotNull JsonHandler out, @Nullable JsonContext context) {

@@ -2,6 +2,8 @@ package mujica.desktop;
 
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.accessibility.Accessible;
 import javax.accessibility.AccessibleContext;
@@ -17,6 +19,8 @@ import java.util.function.Supplier;
 @CodeHistory(date = "2026/10/9")
 public class LazyContentPane extends JComponent implements Accessible {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(LazyContentPane.class);
+
     @CodeHistory(date = "2026/10/9")
     private class LoadListener extends ComponentAdapter {
 
@@ -24,7 +28,7 @@ public class LazyContentPane extends JComponent implements Accessible {
 
         @Override
         public void componentShown(@NotNull ComponentEvent componentEvent) {
-            // System.out.println(LazyContentPane.this.getClass() + " LoadListener.componentShown");
+            LOGGER.debug("component shown {}", LazyContentPane.this.getClass());
             if (!loaded) {
                 loaded = true;
                 load();
@@ -141,18 +145,26 @@ public class LazyContentPane extends JComponent implements Accessible {
         public void actionPerformed(@NotNull ActionEvent actionEvent) {
             final Object source = actionEvent.getSource();
             if (!(source instanceof Component)) {
+                LOGGER.warn("action event source is not component {}", actionEvent);
                 return;
             }
             Component component = (Component) source;
             while (true) {
                 Container container = component.getParent();
-                if (container == null) {
+                if (container != null) {
+                    component = container;
+                } else if (component instanceof JPopupMenu) {
+                    component = ((JPopupMenu) component).getInvoker();
+                } else {
                     break;
                 }
-                component = container;
             }
             if (component instanceof RootPaneContainer) {
                 ((RootPaneContainer) component).setContentPane(getContentPane());
+                component.revalidate();
+                component.repaint();
+            } else {
+                LOGGER.warn("root component is not window {}", component);
             }
         }
     }
@@ -174,6 +186,7 @@ public class LazyContentPane extends JComponent implements Accessible {
         @Override
         @NotNull
         public AccessibleRole getAccessibleRole() {
+            LOGGER.trace("get accessible role {}", LazyContentPane.this.getClass());
             return AccessibleRole.PANEL;
         }
     }

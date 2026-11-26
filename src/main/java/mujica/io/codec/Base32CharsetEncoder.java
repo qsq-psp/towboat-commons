@@ -17,7 +17,8 @@ class Base32CharsetEncoder extends CharsetEncoder {
     private static final Logger LOGGER = LoggerFactory.getLogger(Base32CharsetEncoder.class);
 
     Base32CharsetEncoder(@NotNull Base32Charset cs) {
-        super(cs, 0.625f, 0.625f);
+        // super(cs, 0.625f, 0.625f); // java.lang.IllegalArgumentException: Replacement too long
+        super(cs, 0.625f, 1.0f);
     }
 
     @Override

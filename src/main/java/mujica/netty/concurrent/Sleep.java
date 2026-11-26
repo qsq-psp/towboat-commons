@@ -11,7 +11,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
-@CodeHistory(date = "2026/9/22", project = "nettyon", name = "ColorfulSleep")
+@CodeHistory(date = "2026/9/22", project = "coo", name = "ColorfulSleep")
 @CodeHistory(date = "2026/9/24", project = "nettyon", name = "ColorfulSleep")
 @CodeHistory(date = "2026/10/5")
 public enum Sleep implements SleepProvider {

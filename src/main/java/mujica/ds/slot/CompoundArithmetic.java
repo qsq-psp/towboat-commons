@@ -53,8 +53,8 @@ public abstract class CompoundArithmetic<S> extends AbstractArithmetic<S> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S variable) {
-        return sign(variable) != 0;
+    public boolean isInvertible(@NotNull S in) {
+        return sign(in) != 0;
     }
 
     @Override
@@ -89,13 +89,13 @@ public abstract class CompoundArithmetic<S> extends AbstractArithmetic<S> {
     }
 
     @Override
-    public void mean(@NotNull S left, @NotNull S right, @NotNull S result, @NotNull RoundingMode mode) {
+    public void mean(@NotNull S left, @NotNull S right, @NotNull S out, @NotNull RoundingMode mode) {
         final S sumSlot = newSlot();
         final S twoSlot = newSlot();
         try {
             add(left, right, sumSlot);
             two(twoSlot);
-            divide(sumSlot, twoSlot, result, mode);
+            divide(sumSlot, twoSlot, out, mode);
         } finally {
             releaseSlot(sumSlot);
             releaseSlot(twoSlot);
@@ -103,7 +103,7 @@ public abstract class CompoundArithmetic<S> extends AbstractArithmetic<S> {
     }
 
     @Override
-    public void gcd(@NotNull S left, @NotNull S right, @NotNull S result) {
+    public void gcd(@NotNull S left, @NotNull S right, @NotNull S out) {
         if (sign(left) <= 0 || sign(right) <= 0) {
             throw new ArithmeticException();
         }
@@ -119,13 +119,13 @@ public abstract class CompoundArithmetic<S> extends AbstractArithmetic<S> {
             right = remainder;
             remainder = temp;
         } while (sign(right) != 0);
-        move(left, result);
+        move(left, out);
     }
 
     @Override
-    public void lcm(@NotNull S left, @NotNull S right, @NotNull S result) {
+    public void lcm(@NotNull S left, @NotNull S right, @NotNull S out) {
         gcd(left, right, slot2);
         multiply(left, right, slot1);
-        divide(slot1, slot2, result, RoundingMode.UNNECESSARY);
+        divide(slot1, slot2, out, RoundingMode.UNNECESSARY);
     }
 }

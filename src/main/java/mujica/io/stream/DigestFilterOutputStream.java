@@ -30,18 +30,18 @@ public class DigestFilterOutputStream extends FilterOutputStream implements Dige
     }
 
     @Override
-    public void write(int b) throws IOException {
-        digest.update((byte) b);
-        out.write(b); // in java.security.DigestOutputStream, write to inner stream first
+    public void write(int octet) throws IOException {
+        digest.update((byte) octet);
+        out.write(octet); // in java.security.DigestOutputStream, write to inner stream first
     }
 
     /**
      * this.read(byte[]) is delegated to this.read(byte[], int, int), not in.read(byte[]) or in.read(byte[], int, int)
      */
     @Override
-    public void write(@NotNull byte[] b, int off, int len) throws IOException {
-        digest.update(b, off, len);
-        out.write(b, off, len);
+    public void write(@NotNull byte[] data, int offset, int length) throws IOException {
+        digest.update(data, offset, length);
+        out.write(data, offset, length);
     }
 
     @NotNull

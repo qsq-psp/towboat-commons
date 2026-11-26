@@ -49,5 +49,7 @@ public enum TransactionIsolationLevel {
      * rereads for the same condition, retrieving the additional
      * "phantom" row in the second read.
      */
-    SERIALIZABLE
+    SERIALIZABLE;
+
+    private static final long serialVersionUID = 0x5E219A7635DAFAD1L;
 }

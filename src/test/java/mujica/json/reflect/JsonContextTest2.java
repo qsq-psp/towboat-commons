@@ -1,6 +1,6 @@
 package mujica.json.reflect;
 
-import mujica.algebra.discrete.BigConstants;
+import mujica.ds.big.BigIntegerSlot;
 import mujica.ds.i32.S32;
 import mujica.json.modifier.JsonEmpty;
 import mujica.json.modifier.JsonHint;
@@ -61,7 +61,7 @@ public class JsonContextTest2 {
 
         private double forth;
 
-        private BigInteger gold = BigConstants.HUNDRED;
+        private BigInteger gold = BigIntegerSlot.HUNDRED;
 
         private BigInteger getGold() {
             return gold;

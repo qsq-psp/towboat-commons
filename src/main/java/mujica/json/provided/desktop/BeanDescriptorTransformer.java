@@ -6,6 +6,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.beans.BeanDescriptor;
 import java.beans.FeatureDescriptor;
@@ -55,7 +56,7 @@ public class BeanDescriptorTransformer implements JsonContextTransformer<BeanDes
     static final FastString CUSTOMIZER_CLASS = new FastString("customizerClass");
 
     @Override
-    public void transform(BeanDescriptor in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull BeanDescriptor in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             transformExposed(in, out);

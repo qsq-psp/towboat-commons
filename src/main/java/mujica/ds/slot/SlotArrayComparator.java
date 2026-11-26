@@ -37,38 +37,38 @@ public interface SlotArrayComparator<S, A> extends SlotArrayAllocator<S, A> {
         throw new UnsupportedOperationException();
     }
 
-    default void min(@NotNull S left, @NotNull S right, @NotNull S result) {
+    default void min(@NotNull S left, @NotNull S right, @NotNull S out) {
         if (compareSlot(left, right) <= 0) {
-            move(left, result);
+            move(left, out);
         } else {
-            move(right, result);
+            move(right, out);
         }
     }
 
-    default void max(@NotNull S left, @NotNull S right, @NotNull S result) {
+    default void max(@NotNull S left, @NotNull S right, @NotNull S out) {
         if (compareSlot(left, right) >= 0) {
-            move(left, result);
+            move(left, out);
         } else {
-            move(right, result);
+            move(right, out);
         }
     }
 
-    default void median(@NotNull S first, @NotNull S second, @NotNull S third, @NotNull S result) {
+    default void median(@NotNull S first, @NotNull S second, @NotNull S third, @NotNull S out) {
         if (compareSlot(first, second) <= 0) {
             if (compareSlot(second, third) <= 0) {
-                move(second, result);
+                move(second, out);
             } else if (compareSlot(third, first) <= 0) {
-                move(first, result);
+                move(first, out);
             } else {
-                move(third, result);
+                move(third, out);
             }
         } else {
             if (compareSlot(first, third) < 0) {
-                move(first, result);
+                move(first, out);
             } else if (compareSlot(third, second) < 0) {
-                move(second, result);
+                move(second, out);
             } else {
-                move(third, result);
+                move(third, out);
             }
         }
     }

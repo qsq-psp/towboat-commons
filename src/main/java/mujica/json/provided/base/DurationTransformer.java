@@ -5,6 +5,7 @@ import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -15,8 +16,10 @@ public class DurationTransformer implements JsonContextTransformer<Duration> {
 
     public static final DurationTransformer INSTANCE = new DurationTransformer();
 
+    @Name(value = "秒", language = "zh")
     static final FastString SECONDS = new FastString("seconds");
 
+    @Name(value = "纳秒", language = "zh")
     static final FastString NANO = new FastString("nano");
 
     @Override

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- created on 2026/10/31 -->
+<JVMS>
+    <Version>
+        <SE>1.0.2</SE>
+        <Month>5</Month>
+        <Year>1996</Year>
+        <Major>45</Major>
+    </Version>
+    <Version>
+        <SE>1.1</SE>
+        <Month>2</Month>
+        <Year>1997</Year>
+        <Major>45</Major>
+    </Version>
+    <Version>
+        <SE>1.2</SE>
+        <Month>12</Month>
+        <Year>1998</Year>
+        <Major>46</Major>
+    </Version>
+    <Version>
+        <SE>1.3</SE>
+        <Month>5</Month>
+        <Year>2000</Year>
+        <Major>47</Major>
+    </Version>
+    <Version>
+        <SE>1.4</SE>
+        <Month>2</Month>
+        <Year>2002</Year>
+        <Major>48</Major>
+        <Description>assert</Description>
+    </Version>
+    <Version>
+        <SE>5.0</SE>
+        <Month>9</Month>
+        <Year>2004</Year>
+        <Major>49</Major>
+        <Description>enum, generics, auto-boxing</Description>
+    </Version>
+    <Version>
+        <SE>6</SE>
+        <Month>12</Month>
+        <Year>2006</Year>
+        <Major>50</Major>
+    </Version>
+    <Version>
+        <SE>7</SE>
+        <Month>7</Month>
+        <Year>2011</Year>
+        <Major>51</Major>
+        <Description>diamonds, multi-catch, FileChannel.open</Description>
+    </Version>
+    <Version>
+        <SE>8</SE>
+        <Month>3</Month>
+        <Year>2014</Year>
+        <Major>52</Major>
+        <Description>lambda, type annotation, stream</Description>
+        <LTS/>
+    </Version>
+    <Version>
+        <SE>9</SE>
+        <Month>9</Month>
+        <Year>2017</Year>
+        <Major>53</Major>
+        <Description>module, CLDR, compact string, List.of, Set.of</Description>
+    </Version>
+    <Version>
+        <SE>10</SE>
+        <Month>3</Month>
+        <Year>2018</Year>
+        <Major>54</Major>
+        <Description>unmodifiable collections</Description>
+    </Version>
+    <Version>
+        <SE>11</SE>
+        <Month>9</Month>
+        <Year>2018</Year>
+        <Major>55</Major>
+        <Description>ZGC, epsilon, String.repeat, String.strip, String.isBlank, Path.of</Description>
+        <LTS/>
+    </Version>
+    <Version>
+        <SE>12</SE>
+        <Month>3</Month>
+        <Year>2019</Year>
+        <Major>56</Major>
+        <Description>loadable constant, compact number formatting, String.indent</Description>
+    </Version>
+    <Version>
+        <SE>13</SE>
+        <Month>9</Month>
+        <Year>2019</Year>
+        <Major>57</Major>
+        <Description>switch expression, newFileSystem</Description>
+    </Version>
+    <Version>
+        <SE>14</SE>
+        <Month>3</Month>
+        <Year>2020</Year>
+        <Major>58</Major>
+        <Description>ZGC on Windows</Description>
+    </Version>
+    <Version>
+        <SE>15</SE>
+        <Month>9</Month>
+        <Year>2020</Year>
+        <Major>59</Major>
+        <Description>text block, hidden class</Description>
+    </Version>
+    <Version>
+        <SE>16</SE>
+        <Month>3</Month>
+        <Year>2021</Year>
+        <Major>60</Major>
+        <Description>record, instanceof pattern, Unix domain sockets</Description>
+    </Version>
+    <Version>
+        <SE>17</SE>
+        <Month>9</Month>
+        <Year>2021</Year>
+        <Major>61</Major>
+        <Description>sealed class, switch pattern, macOS 2D, Windows getSystemIcon</Description>
+        <LTS/>
+    </Version>
+    <Version>
+        <SE>18</SE>
+        <Month>3</Month>
+        <Year>2022</Year>
+        <Major>62</Major>
+        <Description>Internet address resolution SPI</Description>
+    </Version>
+    <Version>
+        <SE>19</SE>
+        <Month>9</Month>
+        <Year>2022</Year>
+        <Major>63</Major>
+        <Description>stdout.encoding</Description>
+    </Version>
+    <Version>
+        <SE>20</SE>
+        <Month>3</Month>
+        <Year>2023</Year>
+        <Major>64</Major>
+        <Description>jmod --compress</Description>
+    </Version>
+    <Version>
+        <SE>21</SE>
+        <Month>9</Month>
+        <Year>2023</Year>
+        <Major>65</Major>
+        <Description>record pattern, switch pattern, Math.clamp, emoji property, splitWithDelimiters</Description>
+        <LTS/>
+    </Version>
+    <Version>
+        <SE>22</SE>
+        <Month>3</Month>
+        <Year>2024</Year>
+        <Major>66</Major>
+        <Description>TCP_KEEPIDLE, TCP_KEEPINTERVAL</Description>
+    </Version>
+    <Version>
+        <SE>23</SE>
+        <Month>9</Month>
+        <Year>2024</Year>
+        <Major>67</Major>
+        <Description>jdk.nio.file.WatchService.maxEventsPerPoll, Instant.until</Description>
+    </Version>
+    <Version>
+        <SE>24</SE>
+        <Month>3</Month>
+        <Year>2025</Year>
+        <Major>68</Major>
+        <Description>Reader.of(CharSequence)</Description>
+    </Version>
+    <Version>
+        <SE>25</SE>
+        <Month>9</Month>
+        <Year>2025</Year>
+        <Major>69</Major>
+        <Description>getChars(int int char[] int), stdin.encoding</Description>
+        <LTS/>
+    </Version>
+    <Version>
+        <SE>26</SE>
+        <Month>3</Month>
+        <Year>2026</Year>
+        <Major>70</Major>
+        <Description>min(T T), max(T T)</Description>
+    </Version>
+    <Version>
+        <SE>27</SE>
+        <Month>9</Month>
+        <Year>2026</Year>
+        <Major>71</Major>
+        <Description>lazy constants</Description>
+    </Version>
+</JVMS>

@@ -38,7 +38,7 @@ public class ArrangementList extends AbstractList<IntList> {
         }
 
         /**
-         * Right configuration
+         * right configuration
          */
         ArrangementIterator(int index, @NotNull int[] array) {
             super();
@@ -47,7 +47,7 @@ public class ArrangementList extends AbstractList<IntList> {
         }
 
         /**
-         * Left configuration
+         * left configuration
          */
         ArrangementIterator(@NotNull int[] array, int index) {
             super();

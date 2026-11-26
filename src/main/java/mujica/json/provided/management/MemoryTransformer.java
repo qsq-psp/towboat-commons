@@ -13,6 +13,8 @@ import java.lang.management.MemoryMXBean;
 @CodeHistory(date = "2026/6/14")
 public class MemoryTransformer implements JsonContextTransformer<MemoryMXBean> {
 
+    public static final MemoryTransformer INSTANCE = new MemoryTransformer();
+
     static final FastString PENDING = new FastString("pending");
 
     static final FastString HEAP = new FastString("heap");

@@ -206,6 +206,14 @@ public class ConstantPool implements ClassFileNode.Independent, IntUnaryOperator
         return index;
     }
 
+    public long getLong(int index) {
+        return ((LongConstantInfo) list.get(index)).value;
+    }
+
+    public int putLong(long value) {
+        return put(new LongConstantInfo(value));
+    }
+
     @NotNull
     public String getUtf8(int index) {
         return ((Utf8ConstantInfo) list.get(0xffff & index)).string;

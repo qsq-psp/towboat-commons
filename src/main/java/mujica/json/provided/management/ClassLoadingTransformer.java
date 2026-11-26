@@ -22,7 +22,7 @@ public class ClassLoadingTransformer implements JsonContextTransformer<ClassLoad
 
     static final FastString UNLOADED = new FastString("unloaded");
 
-    @Name(value = "详细", language = "en")
+    @Name(value = "详细", language = "zh")
     static final FastString VERBOSE = new FastString("verbose");
 
     @Override

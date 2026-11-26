@@ -1,6 +1,7 @@
 package mujica.desktop;
 
 import mujica.algebra.random.RandomContext;
+import mujica.desktop.layout.LineWrapLayout;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,7 +29,18 @@ public abstract class LayoutPlayground extends LazyContentPane {
             "lagoon", "lateral", "lexeme",
             "madder", "manuscript", "Mediterranean",
             "neolithic", "Netherlander", "neurotransmitter",
-            "obsidian", "of", "ounce"
+            "obsidian", "of", "ounce",
+            "palindrome", "pasta", "phosphate",
+            "quaternion", "questionnaire", "quicksilver",
+            "rhinoceros", "rhombus", "rune",
+            "shave", "shell", "stale",
+            "tentacle", "tetrahedron", "to",
+            "umbrella", "unravel", "utensil",
+            "vampire", "vintage", "volleyball",
+            "wagon", "watchful", "wrist",
+            "xenon", "XML", "xylophone",
+            "yellow", "yield", "yoga",
+            "zebra", "zenith", "zygote"
     };
 
     @NotNull
@@ -179,10 +191,13 @@ public abstract class LayoutPlayground extends LazyContentPane {
 
     @NotNull
     JPanel buildAddComponentPanel() {
-        final JPanel panel = new JPanel();
+        final JPanel panel = new JPanel(new LineWrapLayout(10, false, false, false));
         panel.setName("addComponentPanel");
-        panel.setBorder(BorderFactory.createTitledBorder("add"));
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createTitledBorder("add"),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
+        // panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         {
             JButton addLabelButton = new JButton("JLabel");
             addLabelButton.setName("addLabelButton");
@@ -219,6 +234,4 @@ public abstract class LayoutPlayground extends LazyContentPane {
         }
         return panel;
     }
-
-    // class TabbedPlaygrounds and register to EveryThingMenuBar
 }

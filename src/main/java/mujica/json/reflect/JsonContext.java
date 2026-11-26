@@ -2,9 +2,11 @@ package mujica.json.reflect;
 
 import mujica.algebra.random.RandomContext;
 import mujica.ds.any.set.CollectionConstant;
+import mujica.io.stream.CountOutputStream;
 import mujica.json.container.FastNumber;
 import mujica.json.handler.JsonHandler;
 import mujica.json.handler.JsonStructure;
+import mujica.json.io.JsonByteStreamWriter;
 import mujica.json.io.JsonCharSequenceReader;
 import mujica.json.io.JsonStringBuilderWriter;
 import mujica.json.io.JsonSyncReader;
@@ -16,6 +18,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.lang.reflect.Modifier;
@@ -137,9 +140,13 @@ public class JsonContext extends ReflectConfig {
     Setter getCollectionAdd() throws ReflectiveOperationException {
         if (collectionAdd == null) {
             if ((flags & JsonHint.USE_METHOD_HANDLE) != 0L) {
-                collectionAdd = new MethodHandleSetter(MethodHandles.lookup().findVirtual(Collection.class, "add", MethodType.methodType(boolean.class, Object.class)));
+                collectionAdd = new MethodHandleSetter(MethodHandles.lookup().findVirtual(
+                        Collection.class, "add", MethodType.methodType(boolean.class, Object.class)
+                ));
             } else {
-                collectionAdd = new ClassicalMethodSetter(Collection.class.getDeclaredMethod("add", Object.class));
+                collectionAdd = new ClassicalMethodSetter(Collection.class.getDeclaredMethod(
+                        "add", Object.class
+                ));
             }
         }
         return collectionAdd;
@@ -151,9 +158,13 @@ public class JsonContext extends ReflectConfig {
     Setter getJsonTransform() throws ReflectiveOperationException {
         if (jsonTransform == null) {
             if ((flags & JsonHint.USE_METHOD_HANDLE) != 0L) {
-                jsonTransform = new MethodHandleSetter(MethodHandles.lookup().findVirtual(JsonContextTransformer.class, "transform", MethodType.methodType(void.class, Object.class, JsonHandler.class, JsonContext.class)));
+                jsonTransform = new MethodHandleSetter(MethodHandles.lookup().findVirtual(
+                        JsonContextTransformer.class, "transform", MethodType.methodType(void.class, Object.class, JsonHandler.class, JsonContext.class)
+                ));
             } else {
-                jsonTransform = new ClassicalMethodSetter(JsonContextTransformer.class.getDeclaredMethod("transform", Object.class, JsonHandler.class, JsonContext.class));
+                jsonTransform = new ClassicalMethodSetter(JsonContextTransformer.class.getDeclaredMethod(
+                        "transform", Object.class, JsonHandler.class, JsonContext.class
+                ));
             }
         }
         return jsonTransform;
@@ -257,11 +268,8 @@ public class JsonContext extends ReflectConfig {
     }
 
     public void parse(@NotNull JsonSyncReader reader, @NotNull Object root) {
-        final ParserStack stack = new ParserStack(new ImmutableFrame(this, root));
-        try {
+        try (ParserStack stack = new ParserStack(new ImmutableFrame(this, root))) {
             reader.read(stack);
-        } finally {
-            stack.close();
         }
     }
 
@@ -295,5 +303,19 @@ public class JsonContext extends ReflectConfig {
         final JsonStringBuilderWriter writer = new JsonStringBuilderWriter();
         transform(in, writer);
         return writer.getString();
+    }
+
+    public long byteLength(Object in) {
+        final CountOutputStream os = new CountOutputStream(OutputStream.nullOutputStream());
+        transform(in, new JsonByteStreamWriter(os));
+        // flush();
+        // close();
+        return os.getCount();
+    }
+
+    public void copy(Object in, Object out) {
+        try (ParserStack stack = new ParserStack(new ImmutableFrame(this, out))) {
+            transform(in, stack);
+        }
     }
 }

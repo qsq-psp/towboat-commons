@@ -347,9 +347,9 @@ public class LocaleContentTreeModel<T extends Comparable<T>> implements TreeMode
         final CalendarNameProvider cnp = CalendarNameProviderAccess.CNP;
         if (cnp != null) {
             int style = shortFormat ? Calendar.SHORT_FORMAT : Calendar.LONG_FORMAT;
-            return new LocaleContentTreeModel<>(Arrays.asList(cnp.getAvailableLocales()), locale -> new WeekDayNames(cnp, locale, style));
+            return new LocaleContentTreeModel<>(LocaleContentTreesPane.filterLocales(cnp.getAvailableLocales()), locale -> new WeekDayNames(cnp, locale, style));
         } else {
-            return new LocaleContentTreeModel<>(Arrays.asList(Locale.getAvailableLocales()), locale -> new WeekDayNames(locale, shortFormat));
+            return new LocaleContentTreeModel<>(LocaleContentTreesPane.filterLocales(Locale.getAvailableLocales()), locale -> new WeekDayNames(locale, shortFormat));
         }
     }
 
@@ -412,12 +412,14 @@ public class LocaleContentTreeModel<T extends Comparable<T>> implements TreeMode
         final CalendarNameProvider cnp = CalendarNameProviderAccess.CNP;
         if (cnp != null) {
             int style = shortFormat ? Calendar.SHORT_FORMAT : Calendar.LONG_FORMAT;
-            return new LocaleContentTreeModel<>(Arrays.asList(cnp.getAvailableLocales()), locale -> new MonthNames(cnp, locale, style));
+            return new LocaleContentTreeModel<>(LocaleContentTreesPane.filterLocales(cnp.getAvailableLocales()), locale -> new MonthNames(cnp, locale, style));
         } else {
-            return new LocaleContentTreeModel<>(Arrays.asList(Locale.getAvailableLocales()), locale -> new MonthNames(locale, shortFormat));
+            return new LocaleContentTreeModel<>(LocaleContentTreesPane.filterLocales(Locale.getAvailableLocales()), locale -> new MonthNames(locale, shortFormat));
         }
     }
 
+    @CodeHistory(date = "2023/2/11", project = "nettyon", name = "DateFormatTest")
+    @CodeHistory(date = "2026/7/20", project = "Graphics2D", name = "DateFormatDisplay")
     @CodeHistory(date = "2026/10/16")
     private static class FormattedDateOrTime implements Comparable<FormattedDateOrTime> {
 
@@ -455,7 +457,7 @@ public class LocaleContentTreeModel<T extends Comparable<T>> implements TreeMode
     private static TreeModel formattedDateModel(int style) {
         final Date date = new Date();
         final FieldPosition fieldPosition = new FieldPosition(DateFormat.YEAR_FIELD);
-        return new LocaleContentTreeModel<>(Arrays.asList(Locale.getAvailableLocales()), locale -> {
+        return new LocaleContentTreeModel<>(LocaleContentTreesPane.filterLocales(Locale.getAvailableLocales()), locale -> {
             DateFormat dateFormat = DateFormat.getDateInstance(style, locale);
             StringBuffer stringBuffer = new StringBuffer();
             dateFormat.format(date, stringBuffer, fieldPosition);
@@ -467,7 +469,7 @@ public class LocaleContentTreeModel<T extends Comparable<T>> implements TreeMode
     private static TreeModel formattedTimeModel(int style) {
         final Date date = new Date();
         final FieldPosition fieldPosition = new FieldPosition(DateFormat.HOUR0_FIELD);
-        return new LocaleContentTreeModel<>(Arrays.asList(Locale.getAvailableLocales()), locale -> {
+        return new LocaleContentTreeModel<>(LocaleContentTreesPane.filterLocales(Locale.getAvailableLocales()), locale -> {
             DateFormat dateFormat = DateFormat.getTimeInstance(style, locale);
             StringBuffer stringBuffer = new StringBuffer();
             dateFormat.format(date, stringBuffer, fieldPosition);
@@ -541,6 +543,7 @@ public class LocaleContentTreeModel<T extends Comparable<T>> implements TreeMode
         @Override
         public void load() {
             final JTree tree = new JTree(createModel());
+            tree.setName("localeContentTree");
             tree.expandRow(0);
             for (int i = tree.getRowCount() - 1; i > 0; i--) {
                 tree.expandRow(i);

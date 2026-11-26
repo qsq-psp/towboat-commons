@@ -4,15 +4,139 @@ import mujica.ds.slot.NodeAllocator1;
 import mujica.ds.slot.NodeAllocator2;
 import mujica.ds.slot.NodeAllocator3;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.FieldOrder;
 import mujica.text.number.Base16Appender;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 
 @CodeHistory(date = "2026/6/15")
+@FieldOrder("value") // only "value", not "int"
 public class I32 implements I32Slot, Cloneable, Serializable {
 
     private static final long serialVersionUID = 0x7a8d4e595e0c9e2eL;
+
+    /**
+     * The reflected binary code (RBC), also known just as reflected binary
+     * (RB) or Gray code after Frank Gray, is an ordering of the binary
+     * numeral system such that two successive values differ in only one bit
+     * (binary digit). The reflected binary code was originally designed to
+     * prevent spurious output from electromechanical switches.
+     */
+    public static int binaryToGray(int x) {
+        return (x >> 1) ^ x;
+    }
+
+    /**
+     * A more efficient version for Gray codes 32 bits or fewer
+     * through the use of SWAR (SIMD within a register) techniques.
+     * It implements a parallel prefix XOR function.  The assignment
+     * statements can be in any order.
+     */
+    public static int grayToBinary(int x) {
+        x ^= x >> 16;
+        x ^= x >> 8;
+        x ^= x >> 4;
+        x ^= x >> 2;
+        x ^= x >> 1;
+        return x;
+    }
+
+    public static int bitInterleave(int low, int high) {
+        int value = 0;
+        int offset = 0;
+        for (int shift = 0; shift < Integer.SIZE / 2; shift++) {
+            int mask = 1 << shift;
+            if ((low & mask) != 0) {
+                value |= 1 << offset;
+            }
+            offset++;
+            if ((high & mask) != 0) {
+                value |= 1 << offset;
+            }
+            offset++;
+        }
+        return value;
+    }
+
+    public static int maskPack(int mask, int unpacked) {
+        int packed = 0;
+        int packedShift = 0;
+        for (int unpackedShift = 0; unpackedShift < Integer.SIZE; unpackedShift++) {
+            int bit = 1 << unpackedShift;
+            if ((mask & bit) != 0) {
+                if ((unpacked & bit) != 0) {
+                    packed |= 1 << packedShift;
+                }
+                packedShift++;
+            }
+        }
+        return packed;
+    }
+
+    public static int maskUnpack(int mask, int packed) {
+        int unpacked = 0;
+        int packedShift = 0;
+        for (int unpackedShift = 0; unpackedShift < Integer.SIZE; unpackedShift++) {
+            int bit = 1 << unpackedShift;
+            if ((mask & bit) != 0) {
+                if ((packed & (1 << packedShift)) != 0) {
+                    unpacked |= bit;
+                }
+                packedShift++;
+            }
+        }
+        return unpacked;
+    }
+
+    public static int nextSameBitCount(int value) {
+        int index0 = 0;
+        while (index0 < Integer.SIZE) {
+            if ((value & (1 << index0)) != 0) {
+                break;
+            }
+            index0++;
+        }
+        int index1 = index0 + 1;
+        while (index1 < Integer.SIZE) {
+            if ((value & (1 << index1)) == 0) {
+                break;
+            }
+            index1++;
+        }
+        if (index1 < Integer.SIZE) {
+            value &= -1 << index1;
+            value |= 1 << index1;
+            value |= (1 << (index1 - index0 - 1)) - 1;
+        }
+        return value;
+    }
+
+    public static int previousSameBitCount(int value) {
+        int index0 = 0;
+        while (index0 < Integer.SIZE) {
+            if ((value & (1 << index0)) == 0) {
+                break;
+            }
+            index0++;
+        }
+        int index1 = index0 + 1;
+        while (index1 < Integer.SIZE) {
+            if ((value & (1 << index1)) != 0) {
+                break;
+            }
+            index1++;
+        }
+        if (index1 < Integer.SIZE) {
+            if (index1 == Integer.SIZE - 1) {
+                value = 0;
+            } else {
+                value &= -1 << (index1 + 1);
+            }
+            value |= (1 << index1) - (1 << (index1 - index0 - 1));
+        }
+        return value;
+    }
 
     int value;
 

@@ -2,6 +2,8 @@ package mujica.desktop;
 
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.*;
 import java.awt.*;
@@ -10,6 +12,8 @@ import java.awt.event.KeyEvent;
 
 @CodeHistory(date = "2026/10/9")
 public class ReloadAction extends AbstractAction {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ReloadAction.class);
 
     public ReloadAction() {
         super("reload");
@@ -20,15 +24,24 @@ public class ReloadAction extends AbstractAction {
     public void actionPerformed(@NotNull ActionEvent actionEvent) {
         final Object source = actionEvent.getSource();
         if (!(source instanceof Component)) {
+            LOGGER.warn("action event source is not component {}", actionEvent);
             return;
         }
         Component component = (Component) source;
-        while (component != null) {
-            component = component.getParent();
-            if (component instanceof Window) {
-                reloadWindow((Window) component);
+        while (true) {
+            Container container = component.getParent();
+            if (container != null) {
+                component = container;
+            } else if (component instanceof JPopupMenu) {
+                component = ((JPopupMenu) component).getInvoker();
+            } else {
                 break;
             }
+        }
+        if (component instanceof Window) {
+            reloadWindow((Window) component);
+        } else {
+            LOGGER.warn("root component is not window {}", component);
         }
     }
 
@@ -53,6 +66,8 @@ public class ReloadAction extends AbstractAction {
             if (contentPane instanceof LazyContentPane) {
                 ((LazyContentPane) contentPane).reload();
             }
+        } else {
+            LOGGER.warn("nothing to reload in window {}", window);
         }
     }
 

@@ -4,6 +4,7 @@ import mujica.algebra.random.RandomContext;
 import mujica.ds.i32.I32;
 import mujica.ds.sort.Sort;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.DirectSubclass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -12,6 +13,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 @CodeHistory(date = "2026/7/21")
+@DirectSubclass({LinkedSlotList.class, LinkedBlockSlotList.class, SlotTree2.class, SlotTree3.class, HashSlotSet.class, BinomialSlotQueue.class})
 public abstract class GapIteratorBasedSlotCollection<S, A> implements SlotCollection<S, A> {
 
     private static final long serialVersionUID = 0x9f5a468fb48930b3L;

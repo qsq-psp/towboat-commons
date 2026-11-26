@@ -2,12 +2,16 @@ package mujica.desktop;
 
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import javax.swing.tree.TreePath;
 import java.nio.charset.Charset;
 import java.util.*;
 
 @CodeHistory(date = "2026/10/17")
-public class CharsetOrderTreeModel {
+public class CharsetOrderTreeModel extends OrderTreeModel {
+
+    private static final char REPLACEMENT = '\ufffd';
 
     @CodeHistory(date = "2026/10/19")
     private enum CodecFailureReason {
@@ -40,30 +44,32 @@ public class CharsetOrderTreeModel {
         }
     }
 
-    @CodeHistory(date = "2026/10/18")
-    private static class OrdinalArray implements Comparable<OrdinalArray> {
+    @CodeHistory(date = "2026/10/21")
+    private static class CodecFailureOrdinalArray extends OrdinalArray {
 
         @NotNull
-        final int[] ordinal;
+        final CodecFailureReason reason;
 
-        OrdinalArray(@NotNull int[] ordinal) {
-            super();
-            this.ordinal = ordinal;
+        CodecFailureOrdinalArray(@NotNull CodecFailureReason reason) {
+            super(new int[] {Integer.MAX_VALUE - 0x10 + reason.ordinal()});
+            this.reason = reason;
         }
 
         @Override
-        public int compareTo(@NotNull OrdinalArray that) {
-            return Arrays.compare(this.ordinal, that.ordinal);
+        public int hashCode() {
+            return reason.hashCode();
         }
-    }
 
-    // CodecFailureOrdinalArray, ConcatOrdinalArray, SeparatedOrdinalArray
-
-    @CodeHistory(date = "2026/10/17")
-    private interface Node {
+        @Override
+        public boolean equals(Object obj) {
+            return obj instanceof CodecFailureOrdinalArray && this.reason.equals(((CodecFailureOrdinalArray) obj).reason);
+        }
 
         @NotNull
-        List<?> getList();
+        @Override
+        public String toString() {
+            return "[" + reason.name() + "]";
+        }
     }
 
     @CodeHistory(date = "2026/10/17")
@@ -116,6 +122,16 @@ public class CharsetOrderTreeModel {
             charsetList.trimToSize();
         }
 
+        boolean pathFor(@NotNull Charset charset, @NotNull List<Object> out) {
+            for (CharsetNode charsetNode : charsetList) {
+                if (charsetNode.charset.equals(charset)) {
+                    out.add(charsetNode);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         @NotNull
         @Override
         public List<?> getList() {
@@ -163,6 +179,16 @@ public class CharsetOrderTreeModel {
             }
         }
 
+        boolean pathFor(@NotNull Charset charset, @NotNull List<Object> out) {
+            for (PackageNode packageNode : packageList) {
+                if (packageNode.pathFor(charset, out)) {
+                    out.add(packageNode);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         @NotNull
         @Override
         public List<?> getList() {
@@ -175,6 +201,7 @@ public class CharsetOrderTreeModel {
         }
 
         @NotNull
+        @Override
         public String toString() {
             return content.toString();
         }
@@ -193,7 +220,7 @@ public class CharsetOrderTreeModel {
         }
 
         void add(@NotNull Charset charset, @NotNull OrdinalArray content) {
-
+            contentMap.computeIfAbsent(content, ContentNode::new).add(charset);
         }
 
         void seal() {
@@ -206,6 +233,16 @@ public class CharsetOrderTreeModel {
             }
         }
 
+        boolean pathFor(@NotNull Charset charset, @NotNull List<Object> out) {
+            for (ContentNode contentNode : contentList) {
+                if (contentNode.pathFor(charset, out)) {
+                    out.add(contentNode);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         @NotNull
         @Override
         public List<?> getList() {
@@ -215,13 +252,135 @@ public class CharsetOrderTreeModel {
         @NotNull
         @Override
         public String toString() {
-            return "(all)";
+            return "[ALL]";
         }
     }
 
     final RootNode root = new RootNode();
 
-    public CharsetOrderTreeModel(@NotNull Collection<Charset> charsetCollection, @NotNull String string) {
+    public CharsetOrderTreeModel(@NotNull Collection<Charset> charsetCollection, @NotNull String chars) {
         super();
+        final int length = chars.length();
+        final char[] sortedChars = new char[length];
+        final OrdinalItem[] ordinalItems = new OrdinalItem[length];
+        CHARSETS:
+        for (Charset charset : charsetCollection) {
+            if (!charset.canEncode()) {
+                root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.CAN_NOT_ENCODE));
+                continue;
+            }
+            boolean canGoAround = true;
+            for (int index = 0; index < length; index++) {
+                String ch = chars.substring(index, index + 1);
+                byte[] data = ch.getBytes(charset);
+                String chAround = new String(data, charset);
+                if (chAround.indexOf(REPLACEMENT) != -1) {
+                    root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.REPLACEMENT_CHARACTER));
+                    continue CHARSETS;
+                }
+                if (canGoAround && !ch.equals(chAround)) {
+                    canGoAround = false;
+                }
+                ordinalItems[index] = new OrdinalItem(index, ch, data);
+            }
+            Arrays.sort(ordinalItems);
+            for (int index = 1; index < length; index++) {
+                if (ordinalItems[index - 1].compareTo(ordinalItems[index]) == 0) {
+                    root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.CAN_NOT_DISTINGUISH));
+                    continue CHARSETS;
+                }
+            }
+            if (!canGoAround) {
+                root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.CAN_NOT_GO_AROUND));
+                continue;
+            }
+            int[] ordinal = new int[length];
+            for (int index = 0; index < length; index++) {
+                ordinal[index] = ordinalItems[index].originalIndex;
+                sortedChars[index] = ordinalItems[index].string.charAt(0);
+            }
+            root.add(charset, new ConcatOrdinalArray(ordinal, new String(sortedChars)));
+        }
+        root.seal();
+    }
+
+    public CharsetOrderTreeModel(@NotNull String chars) {
+        this(Charset.availableCharsets().values(), chars);
+    }
+
+    public CharsetOrderTreeModel(@NotNull Collection<Charset> charsetCollection, @NotNull String[] segments) {
+        super();
+        final int length = segments.length;
+        final OrdinalItem[] ordinalItems = new OrdinalItem[length];
+        CHARSETS:
+        for (Charset charset : charsetCollection) {
+            if (!charset.canEncode()) {
+                root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.CAN_NOT_ENCODE));
+                continue;
+            }
+            boolean canGoAround = true;
+            for (int index = 0; index < length; index++) {
+                String segment = segments[index];
+                byte[] data = segment.getBytes(charset);
+                String segmentAround = new String(data, charset);
+                if (segmentAround.indexOf(REPLACEMENT) != -1) {
+                    root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.REPLACEMENT_CHARACTER));
+                    continue CHARSETS;
+                }
+                if (canGoAround && !segment.equals(segmentAround)) {
+                    canGoAround = false;
+                }
+                ordinalItems[index] = new OrdinalItem(index, segment, data);
+            }
+            Arrays.sort(ordinalItems);
+            for (int index = 1; index < length; index++) {
+                if (ordinalItems[index - 1].compareTo(ordinalItems[index]) == 0) {
+                    root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.CAN_NOT_DISTINGUISH));
+                    continue CHARSETS;
+                }
+            }
+            if (!canGoAround) {
+                root.add(charset, new CodecFailureOrdinalArray(CodecFailureReason.CAN_NOT_GO_AROUND));
+                continue;
+            }
+            int[] ordinal = new int[length];
+            String[] sortedSegments = new String[length];
+            for (int index = 0; index < length; index++) {
+                ordinal[index] = ordinalItems[index].originalIndex;
+                sortedSegments[index] = ordinalItems[index].string;
+            }
+            root.add(charset, new SeparatedOrdinalArray(ordinal, sortedSegments));
+        }
+        root.seal();
+    }
+
+    public CharsetOrderTreeModel(@NotNull String[] segments) {
+        this(Charset.availableCharsets().values(), segments);
+    }
+
+    @Override
+    public Object getRoot() {
+        return root;
+    }
+
+    @Override
+    public boolean isLeaf(Object node) {
+        return node instanceof String;
+    }
+
+    @Nullable
+    public TreePath pathFor(@NotNull Charset charset) {
+        final ArrayList<Object> list = new ArrayList<>();
+        if (root.pathFor(charset, list)) {
+            list.add(root);
+            int size = list.size();
+            Object[] nodes = new Object[size];
+            for (Object node : list) {
+                nodes[--size] = node;
+            }
+            return new TreePath(nodes);
+        } else {
+            return null;
+        }
     }
 }

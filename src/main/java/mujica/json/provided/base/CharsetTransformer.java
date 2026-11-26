@@ -6,6 +6,7 @@ import mujica.json.handler.JsonStructure;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,6 +20,7 @@ public class CharsetTransformer implements JsonContextTransformer<Charset>, Json
 
     public static final CharsetTransformer INSTANCE = new CharsetTransformer();
 
+    @Name(value = "别名", language = "zh")
     static final FastString ALIASES = new FastString("aliases");
 
     static final FastString REGISTERED = new FastString("registered");

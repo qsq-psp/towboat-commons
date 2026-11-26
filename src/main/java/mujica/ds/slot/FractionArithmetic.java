@@ -74,8 +74,8 @@ public class FractionArithmetic<S extends Base2Integer> extends CompoundArithmet
     }
 
     @Override
-    public boolean isInvertible(@NotNull Fraction<S> variable) {
-        return arithmetic.isInvertible(variable.p);
+    public boolean isInvertible(@NotNull Fraction<S> in) {
+        return arithmetic.isInvertible(in.p);
     }
 
     @Override
@@ -135,12 +135,12 @@ public class FractionArithmetic<S extends Base2Integer> extends CompoundArithmet
     }
 
     @Override
-    public void divide(@NotNull Fraction<S> left, @NotNull Fraction<S> right, @NotNull Fraction<S> result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull Fraction<S> left, @NotNull Fraction<S> right, @NotNull Fraction<S> out, @NotNull RoundingMode mode) {
         arithmetic.multiply(left.p, right.q, slot3);
         arithmetic.multiply(left.q, right.p, slot4);
         arithmetic.gcd(slot3, slot4, slot5);
-        arithmetic.divide(slot3, slot5, result.p, RoundingMode.UNNECESSARY);
-        arithmetic.divide(slot4, slot5, result.q, RoundingMode.UNNECESSARY);
+        arithmetic.divide(slot3, slot5, out.p, RoundingMode.UNNECESSARY);
+        arithmetic.divide(slot4, slot5, out.q, RoundingMode.UNNECESSARY);
     }
 
     @Override

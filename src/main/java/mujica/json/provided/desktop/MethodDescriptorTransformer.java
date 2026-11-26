@@ -15,10 +15,12 @@ import java.lang.reflect.Method;
  */
 public class MethodDescriptorTransformer implements JsonContextTransformer<MethodDescriptor> {
 
+    public static final MethodDescriptorTransformer INSTANCE = new MethodDescriptorTransformer();
+
     static final FastString METHOD = new FastString("method");
 
     @Override
-    public void transform(MethodDescriptor in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull MethodDescriptor in, @NotNull JsonHandler out, JsonContext context) {
         out.openObject();
         {
             BeanDescriptorTransformer.transformExposed(in, out);

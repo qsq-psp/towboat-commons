@@ -7,6 +7,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -16,7 +17,7 @@ public class LookAndFeelInfoTransformer implements JsonContextTransformer<UIMana
     public static final LookAndFeelInfoTransformer INSTANCE = new LookAndFeelInfoTransformer();
 
     @Override
-    public void transform(UIManager.LookAndFeelInfo info, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull UIManager.LookAndFeelInfo info, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             out.key(DataFlavorTransformer.NAME);

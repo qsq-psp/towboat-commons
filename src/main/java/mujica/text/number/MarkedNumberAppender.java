@@ -3,6 +3,7 @@ package mujica.text.number;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 
 @CodeHistory(date = "2026/3/9", name = "MarkedIntegralAppender")
@@ -73,5 +74,10 @@ public class MarkedNumberAppender extends DefaultNumberAppender {
     public void append(double value, @NotNull StringBuilder out) {
         decimalAppender.append(value, out);
         out.append("D");
+    }
+
+    @Override
+    public void append(@NotNull BigDecimal value, @NotNull StringBuilder out) {
+        decimalAppender.append(value, out.append("(big) "));
     }
 }

@@ -1,7 +1,7 @@
 package mujica.json.io;
 
-import mujica.io.buffer.TerminalStyle;
-import mujica.io.buffer.TerminalStyleTransition;
+import mujica.io.misc.TerminalStyle;
+import mujica.io.misc.TerminalStyleTransition;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
 

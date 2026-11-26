@@ -20,7 +20,7 @@ public class MenuElementTransformer implements JsonContextTransformer<MenuElemen
     public static final MenuElementTransformer INSTANCE = new MenuElementTransformer();
 
     @Override
-    public void transform(MenuElement in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull MenuElement in, @NotNull JsonHandler out, JsonContext context) {
         if (context == null) {
             context = new JsonContext();
         }

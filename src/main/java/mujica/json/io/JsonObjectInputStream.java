@@ -1,6 +1,6 @@
 package mujica.json.io;
 
-import mujica.algebra.discrete.BigConstants;
+import mujica.ds.big.BigIntegerSlot;
 import mujica.ds.bit.list.CopyOnResizeBitList;
 import mujica.ds.i32.I32SlotArrayAllocator;
 import mujica.ds.i32.list.CopyOnResizeIntList;
@@ -476,7 +476,7 @@ public class JsonObjectInputStream extends OneBufferDataInputStream implements J
             }
         } else {
             BigInteger bigValue = new BigInteger(sb.toString(), 10);
-            if (BigConstants.MIN_LONG.compareTo(bigValue) <= 0 && bigValue.compareTo(BigConstants.MAX_LONG) <= 0) {
+            if (BigIntegerSlot.MIN_LONG.compareTo(bigValue) <= 0 && bigValue.compareTo(BigIntegerSlot.MAX_LONG) <= 0) {
                 long longValue = bigValue.longValue();
                 if (Integer.MIN_VALUE <= longValue && longValue <= Integer.MAX_VALUE) {
                     jh.numberValue((int) longValue);

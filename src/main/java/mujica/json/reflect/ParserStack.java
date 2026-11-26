@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 @CodeHistory(date = "2025/12/20", name = "JsonParserStack")
 @CodeHistory(date = "2026/4/27")
-class ParserStack extends JsonHandlerAdapter<NopFrame> {
+class ParserStack extends JsonHandlerAdapter<NopFrame> implements AutoCloseable {
 
     public ParserStack(@NotNull NopFrame frame) {
         super(frame);
@@ -57,6 +57,7 @@ class ParserStack extends JsonHandlerAdapter<NopFrame> {
         h.setKey(key);
     }
 
+    @Override
     public void close() {
         while (true) {
             h.close();

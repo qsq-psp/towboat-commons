@@ -41,6 +41,8 @@ mujica.json.provided.base.ProcessHandleInfoTransformer java.lang.ProcessHandle.I
 mujica.json.provided.base.ProcessHandleTransformer java.lang.ProcessHandle
 mujica.json.provided.base.RuntimeTransformer java.lang.Runtime
 mujica.json.provided.base.SecurityManagerTransformer java.lang.SecurityManager
+mujica.json.provided.base.SelectableChannelTransformer java.nio.channels.SelectableChannel java.nio.channels.spi.AbstractSelectableChannel java.nio.channels.Pipe$SourceChannel java.nio.channels.Pipe$SinkChannel java.nio.channels.DatagramChannel java.nio.channels.SocketChannel java.nio.channels.ServerSocketChannel
+mujica.json.provided.base.SelectionKeyTransformer java.nio.channels.SelectionKey java.nio.channels.spi.AbstractSelectionKey
 mujica.json.provided.base.SimpleDateFormatTransformer java.text.SimpleDateFormat
 mujica.json.provided.base.SocketTransformer java.net.Socket
 mujica.json.provided.base.ThreadGroupTransformer java.lang.ThreadGroup

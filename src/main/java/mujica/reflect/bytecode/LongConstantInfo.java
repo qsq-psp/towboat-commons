@@ -21,6 +21,11 @@ class LongConstantInfo extends ConstantInfo implements ConstantPool.Large {
         super();
     }
 
+    LongConstantInfo(long value) {
+        super(1);
+        this.value = value;
+    }
+
     public static final int TAG = 5;
 
     @Override

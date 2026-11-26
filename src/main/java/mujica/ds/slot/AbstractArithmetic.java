@@ -63,8 +63,8 @@ public abstract class AbstractArithmetic<S> implements Arithmetic<S> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S variable) {
-        return sign(variable) != 0;
+    public boolean isInvertible(@NotNull S in) {
+        return sign(in) != 0;
     }
 
     @Override
@@ -129,13 +129,13 @@ public abstract class AbstractArithmetic<S> implements Arithmetic<S> {
     }
 
     @Override
-    public void mean(@NotNull S left, @NotNull S right, @NotNull S result, @NotNull RoundingMode mode) {
+    public void mean(@NotNull S left, @NotNull S right, @NotNull S out, @NotNull RoundingMode mode) {
         final S sumSlot = newSlot();
         final S twoSlot = newSlot();
         try {
             add(left, right, sumSlot);
             two(twoSlot);
-            divide(sumSlot, twoSlot, result, mode);
+            divide(sumSlot, twoSlot, out, mode);
         } finally {
             releaseSlot(sumSlot);
             releaseSlot(twoSlot);
@@ -143,7 +143,7 @@ public abstract class AbstractArithmetic<S> implements Arithmetic<S> {
     }
 
     @Override
-    public void gcd(@NotNull S leftIn, @NotNull S rightIn, @NotNull S result) {
+    public void gcd(@NotNull S leftIn, @NotNull S rightIn, @NotNull S out) {
         if (sign(leftIn) <= 0 || sign(rightIn) <= 0) {
             throw new ArithmeticException();
         }
@@ -163,7 +163,7 @@ public abstract class AbstractArithmetic<S> implements Arithmetic<S> {
                 rightIn = remainder;
                 remainder = temp;
             } while (sign(rightIn) != 0);
-            move(leftIn, result);
+            move(leftIn, out);
         } finally {
             releaseSlot(leftSlot);
             releaseSlot(rightSlot);
@@ -172,13 +172,13 @@ public abstract class AbstractArithmetic<S> implements Arithmetic<S> {
     }
 
     @Override
-    public void lcm(@NotNull S left, @NotNull S right, @NotNull S result) {
+    public void lcm(@NotNull S left, @NotNull S right, @NotNull S out) {
         final S gcdSlot = newSlot();
         final S productSlot = newSlot();
         try {
             gcd(left, right, gcdSlot);
             multiply(left, right, productSlot);
-            divide(productSlot, gcdSlot, result, RoundingMode.UNNECESSARY);
+            divide(productSlot, gcdSlot, out, RoundingMode.UNNECESSARY);
         } finally {
             releaseSlot(gcdSlot);
             releaseSlot(productSlot);
@@ -186,37 +186,37 @@ public abstract class AbstractArithmetic<S> implements Arithmetic<S> {
     }
 
     @Override
-    public void factorial(@NotNull S variable, @NotNull S result) {
+    public void factorial(@NotNull S in, @NotNull S out) {
         //
     }
 
     @Override
-    public void doubleFactorial(@NotNull S variable, @NotNull S result) {
+    public void doubleFactorial(@NotNull S in, @NotNull S out) {
         //
     }
 
     @Override
-    public void fibonacci(@NotNull S variable, @NotNull S result) {
+    public void fibonacci(@NotNull S in, @NotNull S result) {
         //
     }
 
     @Override
-    public void arrangement(@NotNull S nSlot, @NotNull S mSlot, @NotNull S result) {
+    public void arrangement(@NotNull S nSlot, @NotNull S mSlot, @NotNull S out) {
         //
     }
 
     @Override
-    public void combination(@NotNull S nSlot, @NotNull S mSlot, @NotNull S result) {
+    public void combination(@NotNull S nSlot, @NotNull S mSlot, @NotNull S out) {
         //
     }
 
     @Override
-    public void squareRoot(@NotNull S variable, @NotNull S result, @NotNull RoundingMode mode) {
+    public void squareRoot(@NotNull S in, @NotNull S out, @NotNull RoundingMode mode) {
         //
     }
 
     @Override
-    public void log2(@NotNull S variable, @NotNull S result, @NotNull RoundingMode mode) {
+    public void log2(@NotNull S in, @NotNull S out, @NotNull RoundingMode mode) {
         //
     }
 }

@@ -5,6 +5,7 @@ import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.beans.EventSetDescriptor;
 
@@ -20,7 +21,7 @@ public class EventSetDescriptorTransformer implements JsonContextTransformer<Eve
     static final FastString LISTENER_TYPE = new FastString("listenerType");
 
     @Override
-    public void transform(EventSetDescriptor in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull EventSetDescriptor in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             BeanDescriptorTransformer.transformExposed(in, out);

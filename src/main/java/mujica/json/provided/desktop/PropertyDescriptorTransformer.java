@@ -6,6 +6,7 @@ import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.beans.PropertyDescriptor;
 
@@ -24,7 +25,7 @@ public class PropertyDescriptorTransformer implements JsonContextTransformer<Pro
     static final FastString EDITOR = new FastString("editor");
 
     @Override
-    public void transform(PropertyDescriptor in, @NotNull JsonHandler out, JsonContext context) {
+    public void transform(@NotNull PropertyDescriptor in, @NotNull JsonHandler out, @Nullable JsonContext context) {
         out.openObject();
         {
             BeanDescriptorTransformer.transformExposed(in, out);

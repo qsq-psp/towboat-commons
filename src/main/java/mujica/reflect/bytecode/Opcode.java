@@ -249,13 +249,21 @@ public interface Opcode { // according to JVMS, 'opcode' is one word
     int IFGT = 0x9d;
     @Name(value = "if less or equal", language = "en")
     int IFLE = 0x9e;
+    @Name(value = "if int compare equal", language = "en")
     int IF_ICMPEQ = 0x9f;
+    @Name(value = "if int compare not equal", language = "en")
     int IF_ICMPNE = 0xa0;
+    @Name(value = "if int compare less", language = "en")
     int IF_ICMPLT = 0xa1;
+    @Name(value = "if int compare greater or equal", language = "en")
     int IF_ICMPGE = 0xa2;
+    @Name(value = "if int compare greater", language = "en")
     int IF_ICMPGT = 0xa3;
+    @Name(value = "if int compare less or equal", language = "en")
     int IF_ICMPLE = 0xa4;
+    @Name(value = "if reference compare equal", language = "en")
     int IF_ACMPEQ = 0xa5;
+    @Name(value = "if reference compare not equal", language = "en")
     int IF_ACMPNE = 0xa6;
 
     int GOTO = 0xa7;
@@ -315,6 +323,7 @@ public interface Opcode { // according to JVMS, 'opcode' is one word
     int MONITOREXIT = 0xc3;
 
     int WIDE = 0xc4;
+    @Name(value = "multiple reference new array", language = "en")
     int MULTIANEWARRAY = 0xc5; // constant pool, dimensions
     @Name(value = "if null", language = "en")
     int IFNULL = 0xc6;

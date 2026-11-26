@@ -96,13 +96,13 @@ public class S32ModuloS32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public void min(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result) {
-        result.value = Math.min(left.value, right.value);
+    public void min(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out) {
+        out.value = Math.min(left.value, right.value);
     }
 
     @Override
-    public void max(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result) {
-        result.value = Math.max(left.value, right.value);
+    public void max(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out) {
+        out.value = Math.max(left.value, right.value);
     }
 
     @Override
@@ -148,7 +148,7 @@ public class S32ModuloS32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public boolean isInvertible(@NotNull S32 variable) {
+    public boolean isInvertible(@NotNull S32 in) {
         return false; // todo
     }
 
@@ -228,10 +228,10 @@ public class S32ModuloS32Arithmetic extends PrimitiveArithmetic<S32, int[]> {
     }
 
     @Override
-    public void divide(@NotNull S32 left, @NotNull S32 right, @NotNull S32 result, @NotNull RoundingMode mode) {
+    public void divide(@NotNull S32 left, @NotNull S32 right, @NotNull S32 out, @NotNull RoundingMode mode) {
         final int resultValue = left.value / right.value;
         if (left.value == right.value * resultValue) {
-            result.value = resultValue;
+            out.value = resultValue;
         } else {
             throw new ArithmeticException("can not divide exact");
         }

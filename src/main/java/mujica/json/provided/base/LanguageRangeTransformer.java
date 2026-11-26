@@ -5,6 +5,7 @@ import mujica.json.handler.JsonHandler;
 import mujica.json.reflect.JsonContext;
 import mujica.json.reflect.JsonContextTransformer;
 import mujica.reflect.modifier.CodeHistory;
+import mujica.reflect.modifier.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,8 +17,10 @@ public class LanguageRangeTransformer implements JsonContextTransformer<Locale.L
 
     public static final LanguageRangeTransformer INSTANCE = new LanguageRangeTransformer();
 
+    @Name(value = "范围", language = "zh")
     static final FastString RANGE = new FastString("range");
 
+    @Name(value = "权值", language = "zh")
     static final FastString WEIGHT = new FastString("weight");
 
     @Override
